@@ -8,8 +8,9 @@ var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
 /* light and dark: follows the device until the visitor picks one, then remembers it */
 var dark=matchMedia('(prefers-color-scheme: dark)');
 function current(){return root.dataset.theme||(dark.matches?'dark':'light')}
-function paintTheme(){var t=current();$$('.theme button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});var m=$('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#101010':'#FAFAFA')}
-$$('.theme button').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.t;store.set('mb-theme',b.dataset.t);paintTheme()})});
+function paintTheme(){var t=current();$$('.theme').forEach(function(b){b.setAttribute('aria-checked',t==='dark');b.title=t==='dark'?'Switch to light mode':'Switch to dark mode'});var m=$$('meta[name="theme-color"]');m.forEach(function(x){x.setAttribute('content',t==='dark'?'#101010':'#FAFAFA')})}
+/* the whole pill is one switch: any tap flips the theme once */
+$$('.theme').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var n=current()==='dark'?'light':'dark';root.dataset.theme=n;store.set('mb-theme',n);paintTheme()})});
 if(dark.addEventListener)dark.addEventListener('change',paintTheme);
 paintTheme();
 window.mbTheme=function(t){if(t){root.dataset.theme=t;store.set('mb-theme',t)}else{delete root.dataset.theme;try{localStorage.removeItem('mb-theme')}catch(e){}}paintTheme()};
@@ -77,7 +78,7 @@ if(lens){var D=JSON.parse($('#lensData').textContent),k=Object.keys(D)[0],f='ide
 
 /* work filters */
 var fl=$('#filters');
-if(fl){var rows=$$('#wks .wk');fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.dataset.g;$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});rows.forEach(function(c){c.hidden=!(g==='all'||(' '+c.dataset.tags+' ').indexOf(' '+g+' ')>-1)});if(window.__lenis)__lenis.resize()})}
+if(fl){var rows=$$('.wk'),idb=$('.wk-id');fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.dataset.g;$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});rows.forEach(function(c){c.hidden=!(g==='all'||(' '+c.dataset.tags+' ').indexOf(' '+g+' ')>-1)});if(idb)idb.hidden=!(g==='all'||g==='identity');if(window.__lenis)__lenis.resize()})}
 
 /* videos play only while on screen */
 var vids=$$('video[data-lazy]');
@@ -98,30 +99,30 @@ var f=$('#cform');
 if(f){var msg=$('#f-msg'),send=$('#f-send'),KEY=f.dataset.w3f||'',MAIL='hello@meebostudio.com';
  var val=function(n){var el=f.elements[n];return (el&&el.value||'').trim()};
  var needs=function(){return $$('input[name="needs"]:checked',f).map(function(x){return x.value}).join(', ')};
- var rules={name:[function(x){return x.length>1},'Please add your name.'],email:[function(x){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)},'Please add an email we can reply to, like name@business.com.'],message:[function(x){return x.length>9},'A sentence or two about your business is enough.']};
+ var rules={name:[function(x){return x.length>1},'Please add your name.'],email:[function(x){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)},'Please add an email address we can reply to.'],message:[function(x){return x.length>9},'A sentence or two about the business is enough.']};
  var check=function(n){var el=f.elements[n],ok=rules[n][0](val(n)),t=$('#e-'+n);el.setAttribute('aria-invalid',!ok);t.textContent=ok?'':rules[n][1];return ok};
  Object.keys(rules).forEach(function(n){f.elements[n].addEventListener('blur',function(){if(val(n))check(n)});f.elements[n].addEventListener('input',function(){if(f.elements[n].getAttribute('aria-invalid')==='true')check(n)})});
  var say=function(html,bad){msg.innerHTML=html;msg.classList.toggle('bad',!!bad)};
  var native=false;
- var fallback=function(){var sub=encodeURIComponent('Free preview request from '+val('name')),body=encodeURIComponent(val('message')+'\n\n'+val('name')+'\n'+val('email')+(val('phone')?'\n'+val('phone'):'')+(val('link')?'\n'+val('link'):'')+(needs()?'\nPreview for: '+needs():''));
-  send.disabled=false;send.textContent='Send for my free preview';
-  say('Your message didn\u2019t reach us, and nothing has been lost: it\u2019s still in the form. Please email it to <b>'+MAIL+'</b> (<a class="lnk" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">open it in your email app</a>) or <a class="lnk" href="https://wa.me/919303011969" target="_blank" rel="noopener">send it on WhatsApp</a>.',true)};
+ var fallback=function(){var sub=encodeURIComponent('Enquiry from '+val('name')),body=encodeURIComponent(val('message')+'\n\n'+val('name')+'\n'+val('email')+(val('phone')?'\n'+val('phone'):'')+(val('link')?'\n'+val('link'):'')+(needs()?'\nNeeds: '+needs():''));
+  send.disabled=false;send.textContent='Send enquiry';
+  say('Your message couldn\u2019t be sent, but nothing is lost: it\u2019s still in the form. Please email it to <b>'+MAIL+'</b> (<a class="lnk" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">open it in your email app</a>) or <a class="lnk" href="https://wa.me/919303011969" target="_blank" rel="noopener">send it on WhatsApp</a>.',true)};
  f.addEventListener('submit',function(e){e.preventDefault();
   var bad=Object.keys(rules).filter(function(n){return !check(n)});
   if(bad.length){f.elements[bad[0]].focus();say('Please check the highlighted '+(bad.length>1?'fields':'field')+'.',true);return}
   if(val('_honey'))return;
   send.disabled=true;send.textContent='Sending';say('');
-  var data={name:val('name'),email:val('email'),phone:val('phone')||'Not given',link:val('link')||'Not given',preview_for:needs()||'Not said',message:val('message'),page:location.pathname};
-  var url;if(KEY){url='https://api.web3forms.com/submit';data.access_key=KEY;data.subject='Free preview request from meebostudio.com';data.from_name='meebostudio.com';data.botcheck=''}
-  else{url='https://formsubmit.co/ajax/'+MAIL;data._subject='Free preview request from meebostudio.com';data._template='table';data._replyto=data.email}
+  var data={name:val('name'),email:val('email'),phone:val('phone')||'Not given',link:val('link')||'Not given',needs:needs()||'Not said',message:val('message'),page:location.pathname};
+  var url;if(KEY){url='https://api.web3forms.com/submit';data.access_key=KEY;data.subject='New enquiry from meebostudio.com';data.from_name='meebostudio.com';data.botcheck=''}
+  else{url='https://formsubmit.co/ajax/'+MAIL;data._subject='New enquiry from meebostudio.com';data._template='table';data._replyto=data.email}
   var settled=false,ctl=('AbortController' in window)?new AbortController():null,timer=setTimeout(function(){if(settled)return;settled=true;if(ctl)ctl.abort();fallback()},12000);
   fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
   .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw new Error(j.message||'refused');return j})})
-  .then(function(){if(settled)return;settled=true;clearTimeout(timer);var d=document.createElement('div');d.className='f-done';d.setAttribute('tabindex','-1');var h=document.createElement('h3');h.textContent='Thank you, '+val('name').split(' ')[0]+'. Your message is with us.';var p=document.createElement('p');p.textContent='Your free preview will reach you from '+MAIL+' within 24 hours.';d.appendChild(h);d.appendChild(p);f.replaceChildren(d);d.focus()})
+  .then(function(){if(settled)return;settled=true;clearTimeout(timer);var d=document.createElement('div');d.className='f-done';d.setAttribute('tabindex','-1');var h=document.createElement('h3');h.textContent='Thank you, '+val('name').split(' ')[0]+'. Your message has arrived.';var p=document.createElement('p');p.textContent='We\u2019ll reply from '+MAIL+' within 24 hours.';d.appendChild(h);d.appendChild(p);f.replaceChildren(d);d.focus()})
   .catch(function(err){if(settled)return;settled=true;clearTimeout(timer);
    if(!KEY&&!native&&err&&err.name==='TypeError'&&location.protocol.indexOf('http')===0){native=true;say('Sending\u2026');try{HTMLFormElement.prototype.submit.call(f)}catch(x){}setTimeout(fallback,5000);return}
    fallback()})})
- if(location.hash==='#sent'){var d=document.createElement('div');d.className='f-done';var h=document.createElement('h3');h.textContent='Thank you. Your message is with us.';var p=document.createElement('p');p.textContent='Your free preview will reach you from '+MAIL+' within 24 hours.';d.appendChild(h);d.appendChild(p);f.replaceChildren(d)}
+ if(location.hash==='#sent'){var d=document.createElement('div');d.className='f-done';var h=document.createElement('h3');h.textContent='Thank you. Your message has arrived.';var p=document.createElement('p');p.textContent='We\u2019ll reply from '+MAIL+' within 24 hours.';d.appendChild(h);d.appendChild(p);f.replaceChildren(d)}
 }
 })();
 
