@@ -1,56 +1,130 @@
 /* Meebo Studio: shared script for every page */
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.documentElement;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* light and dark: follows the device until the visitor picks one, then remembers it */
+var dark=matchMedia('(prefers-color-scheme: dark)');
+function current(){return root.dataset.theme||(dark.matches?'dark':'light')}
+function paintTheme(){var t=current();$$('.theme button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});var m=$('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#101010':'#FAFAFA')}
+$$('.theme button').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.t;store.set('mb-theme',b.dataset.t);paintTheme()})});
+if(dark.addEventListener)dark.addEventListener('change',paintTheme);
+paintTheme();
+window.mbTheme=function(t){if(t){root.dataset.theme=t;store.set('mb-theme',t)}else{delete root.dataset.theme;try{localStorage.removeItem('mb-theme')}catch(e){}}paintTheme()};
+
+/* opening signature: plays once per visit, any tap or key skips it */
+var intro=$('#intro');
+if(intro&&root.classList.contains('mb-intro')){
+ var end=function(){root.classList.add('intro-done')};
+ intro.addEventListener('animationend',function(e){if(e.animationName==='introOut')end()});
+ intro.addEventListener('click',end);addEventListener('keydown',end,{once:true});
+ setTimeout(end,3400);
+}
 
 /* smooth scrolling */
 if(window.Lenis&&!reduce){var l=new Lenis({lerp:.1,smoothWheel:true});window.__lenis=l;var raf=function(t){l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 
 /* nav */
 var nav=$('#nav'),tog=nav&&$('.mtoggle',nav);
-if(tog){tog.addEventListener('click',function(){var o=nav.classList.toggle('open');tog.setAttribute('aria-expanded',o);tog.textContent=o?'Close':'Menu';if(window.__lenis){o?__lenis.stop():__lenis.start()}document.documentElement.style.overflow=o?'hidden':''})}
-addEventListener('scroll',function(){nav&&nav.classList.toggle('scrolled',scrollY>10)},{passive:true});
-var sig=$('#heroSig');
-if(sig&&nav&&'IntersectionObserver' in window){new IntersectionObserver(function(e){nav.classList.toggle('show-logo',!e[0].isIntersecting)},{rootMargin:'-74px 0px 0px 0px'}).observe(sig)}else if(nav){nav.classList.add('show-logo')}
+if(tog){tog.addEventListener('click',function(){var o=nav.classList.toggle('open');tog.setAttribute('aria-expanded',o);tog.textContent=o?'Close':'Menu';if(window.__lenis){o?__lenis.stop():__lenis.start()}root.style.overflow=o?'hidden':''});
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))tog.click()})}
+var onScroll=function(){nav&&nav.classList.toggle('scrolled',scrollY>10)};addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* in-page anchors glide with Lenis */
 $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var el=$(id);if(!el)return;e.preventDefault();if(window.__lenis){__lenis.scrollTo(el,{offset:-80})}else{scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:reduce?'auto':'smooth'})}history.replaceState(null,'',id)})});
 
-/* palette fan (home) */
-var deck=$('#deck');
-if(deck){var fcs=$$('.fc',deck),N=fcs.length,cap=$('#deckCap'),capDef=cap.innerHTML,tick=false;
- var say=function(b){cap.innerHTML=b?'<b>'+b.dataset.name+'</b>, '+b.dataset.city:capDef};
- fcs.forEach(function(b){b.addEventListener('mouseenter',function(){say(b)});b.addEventListener('focus',function(){say(b)});b.addEventListener('mouseleave',function(){say(null)});b.addEventListener('blur',function(){say(null)})});
- var fan=function(){tick=false;var r=deck.getBoundingClientRect(),vh=innerHeight,p=reduce?1:Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));p=1-Math.pow(1-p,3);var s=innerWidth<600?6.2:7.4;fcs.forEach(function(b,i){b.style.rotate=((i-(N-1)/2)*s*p).toFixed(2)+'deg'})};
- addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(fan)}},{passive:true});addEventListener('resize',fan);fan()}
+/* the strip: native sideways scroll, buttons, keys and mouse drag */
+var strip=$('#strip');
+if(strip){var items=$$('.si',strip);
+ var step=function(d){var x=strip.scrollLeft,w=strip.clientWidth,t=null;for(var i=0;i<items.length;i++){var o=items[i].offsetLeft-strip.offsetLeft-parseFloat(getComputedStyle(strip).paddingLeft);if(d>0&&o>x+8){t=o;break}if(d<0&&o<x-8)t=o}if(t===null)t=d>0?strip.scrollWidth:0;strip.scrollTo({left:t,behavior:reduce?'auto':'smooth'})};
+ var pb=$('#stripPrev'),nb=$('#stripNext');if(pb)pb.addEventListener('click',function(){step(-1)});if(nb)nb.addEventListener('click',function(){step(1)});
+ strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+ var down=false,sx=0,sl=0,moved=0;
+ strip.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=strip.scrollLeft});
+ addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));if(moved>4)strip.classList.add('drag');strip.scrollLeft=sl-dx});
+ addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){strip.classList.remove('drag')},0)});
+ strip.addEventListener('click',function(e){if(moved>4){e.preventDefault();moved=0}},true);
+}
+
+/* every project rail: buttons step one card, arrow keys work when it has focus */
+var rl=$('#rail');
+if(rl){var go=function(d){var c=$('.pc',rl);var w=c?c.getBoundingClientRect().width+16:320;rl.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
+ $$('[data-rail]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.rail)})});
+ rl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})}
+
+/* identity lens: pick a project, then a way of looking at it */
+var lens=$('#lens');
+if(lens){var D=JSON.parse($('#lensData').textContent),k=Object.keys(D)[0],f='idea';
+ var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+ var ink=function(h){var n=parseInt(h.slice(1),16);return (.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255>.6?'#121212':'#FAFAFA'};
+ var draw=function(){var p=D[k];lens.style.setProperty('--b',p.b);
+  var L={};$$('.ln-l',lens).forEach(function(l){L[l.dataset.l]=l;l.classList.toggle('on',l.dataset.l===f)});
+  $('img',L.idea).src=p.d;$('img',L.type).src=p.d2;$('img',L.phone).src=p.m;
+  $('.ln-bands',lens).innerHTML=p.sw.map(function(c){return '<div style="background:'+c[1]+';color:'+ink(c[1])+'"><b>'+esc(c[0])+'</b><small>'+c[1]+'</small></div>'}).join('');
+  var t=$('.ln-text',lens);
+  if(f==='idea')t.innerHTML='<p class="ln-big">'+esc(p.idea)+'</p>';
+  else if(f==='colour')t.innerHTML='<div class="ln-rows">'+p.sw.map(function(c){return '<div><i style="background:'+c[1]+'"></i><span>'+esc(c[0])+'</span><small>'+c[1]+'</small></div>'}).join('')+'</div>';
+  else if(f==='type')t.innerHTML='<div class="ln-ty">'+p.ty.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>'+(p.note?'<p class="ln-note">'+esc(p.note)+'</p>':'');
+  else t.innerHTML='<p class="ln-big">'+esc(p.phone||'Built for the phone first, because that is where most people meet it.')+'</p>';
+  $('.ln-name',lens).textContent=p.name;$('.ln-where',lens).textContent=p.where;$('.ln-link',lens).href=p.href};
+ var group=function(sel,attr,set){var g=$(sel,lens);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});set(b.dataset[attr]);draw()});
+  g.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=$$('button',g),i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click()})};
+ group('.ln-brands','k',function(v){k=v});group('.ln-facets','f',function(v){f=v});
+ Object.keys(D).forEach(function(x){['d','d2','m'].forEach(function(t){var i=new Image();i.src=D[x][t]})});
+ draw()}
 
 /* work filters */
 var fl=$('#filters');
-if(fl){var cards=$$('#wall .card');fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.dataset.g;$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});cards.forEach(function(c){c.hidden=!(g==='all'||(' '+c.dataset.tags+' ').indexOf(' '+g+' ')>-1)})})}
+if(fl){var rows=$$('#wks .wk');fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.dataset.g;$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});rows.forEach(function(c){c.hidden=!(g==='all'||(' '+c.dataset.tags+' ').indexOf(' '+g+' ')>-1)});if(window.__lenis)__lenis.resize()})}
 
-/* reels play only while on screen */
+/* videos play only while on screen */
 var vids=$$('video[data-lazy]');
-if(vids.length&&'IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!reduce){if(v.preload==='none'){v.preload='auto';v.load()}var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});vids.forEach(function(v){vo.observe(v);if(reduce)v.controls=true})}
+if(vids.length&&'IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!reduce){if(v.preload==='none'){v.preload='auto';v.load()}var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.3});vids.forEach(function(v){vo.observe(v);if(reduce)v.controls=true})}
 
 /* copy email */
 $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t},1800)}).catch(function(){})})});
 
-/* contact form: sends to hello@meebostudio.com through FormSubmit */
+/* sign-off pops once when you reach the very end */
+var so=$('.signoff');
+if(so&&!reduce){var done=false,chk=function(){if(done)return;if(innerHeight+scrollY>=root.scrollHeight-40){done=true;so.classList.add('pop')}};addEventListener('scroll',chk,{passive:true});chk()}
+
+/* contact form.
+   Sends with Web3Forms when the form carries data-w3f (an access key), otherwise with FormSubmit's AJAX endpoint.
+   FormSubmit only delivers after the one-time activation email sent to hello@meebostudio.com has been confirmed.
+   Never hangs: after 12 seconds it stops and offers email and WhatsApp instead. */
 var f=$('#cform');
-if(f){var note=$('#f-note'),send=$('#f-send'),note0=note.textContent;
- var v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim()};
- f.addEventListener('input',function(e){var lb=e.target.closest('label');if(lb)lb.classList.remove('bad')});
+if(f){var msg=$('#f-msg'),send=$('#f-send'),KEY=f.dataset.w3f||'',MAIL='hello@meebostudio.com';
+ var val=function(n){var el=f.elements[n];return (el&&el.value||'').trim()};
+ var needs=function(){return $$('input[name="needs"]:checked',f).map(function(x){return x.value}).join(', ')};
+ var rules={name:[function(x){return x.length>1},'Please add your name.'],email:[function(x){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)},'Please add an email we can reply to, like name@business.com.'],message:[function(x){return x.length>9},'A sentence or two about your business is enough.']};
+ var check=function(n){var el=f.elements[n],ok=rules[n][0](val(n)),t=$('#e-'+n);el.setAttribute('aria-invalid',!ok);t.textContent=ok?'':rules[n][1];return ok};
+ Object.keys(rules).forEach(function(n){f.elements[n].addEventListener('blur',function(){if(val(n))check(n)});f.elements[n].addEventListener('input',function(){if(f.elements[n].getAttribute('aria-invalid')==='true')check(n)})});
+ var say=function(html,bad){msg.innerHTML=html;msg.classList.toggle('bad',!!bad)};
+ var native=false;
+ var fallback=function(){var sub=encodeURIComponent('Free preview request from '+val('name')),body=encodeURIComponent(val('message')+'\n\n'+val('name')+'\n'+val('email')+(val('phone')?'\n'+val('phone'):'')+(val('link')?'\n'+val('link'):'')+(needs()?'\nPreview for: '+needs():''));
+  send.disabled=false;send.textContent='Send for my free preview';
+  say('Your message didn\u2019t reach us, and nothing has been lost: it\u2019s still in the form. Please email it to <b>'+MAIL+'</b> (<a class="lnk" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">open it in your email app</a>) or <a class="lnk" href="https://wa.me/919303011969" target="_blank" rel="noopener">send it on WhatsApp</a>.',true)};
  f.addEventListener('submit',function(e){e.preventDefault();
-  var ok=true,checks=[['name',function(x){return x.length>1}],['email',function(x){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)}],['message',function(x){return x.length>4}]];
-  checks.forEach(function(c){var good=c[1](v(c[0]));f.elements[c[0]].closest('label').classList.toggle('bad',!good);if(!good)ok=false});
-  if(!ok){note.textContent='Please add your name, a working email and a few lines about your business.';note.classList.add('err');return}
-  if(v('_honey'))return;
-  send.disabled=true;send.textContent='Sending';note.classList.remove('err');note.textContent=note0;
-  fetch('https://formsubmit.co/ajax/hello@meebostudio.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),phone:v('phone')||'Not given',message:v('message'),page:location.pathname,_subject:'New enquiry from meebostudio.com',_template:'table',_replyto:v('email')})})
-  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw 0;return j})})
-  .then(function(){var d=document.createElement('div');d.className='f-done';var h=document.createElement('h3');h.textContent='Thank you, '+v('name').split(' ')[0]+'. Your message is with us.';var p=document.createElement('p');p.textContent='We\u2019ll reply from hello@meebostudio.com, usually the same day.';d.appendChild(h);d.appendChild(p);f.replaceChildren(d)})
-  .catch(function(){send.disabled=false;send.textContent='Send';note.classList.add('err');note.innerHTML='That didn\u2019t go through. Please write to <a class="lnk" href="mailto:hello@meebostudio.com">hello@meebostudio.com</a> or WhatsApp us.'})})}
+  var bad=Object.keys(rules).filter(function(n){return !check(n)});
+  if(bad.length){f.elements[bad[0]].focus();say('Please check the highlighted '+(bad.length>1?'fields':'field')+'.',true);return}
+  if(val('_honey'))return;
+  send.disabled=true;send.textContent='Sending';say('');
+  var data={name:val('name'),email:val('email'),phone:val('phone')||'Not given',link:val('link')||'Not given',preview_for:needs()||'Not said',message:val('message'),page:location.pathname};
+  var url;if(KEY){url='https://api.web3forms.com/submit';data.access_key=KEY;data.subject='Free preview request from meebostudio.com';data.from_name='meebostudio.com';data.botcheck=''}
+  else{url='https://formsubmit.co/ajax/'+MAIL;data._subject='Free preview request from meebostudio.com';data._template='table';data._replyto=data.email}
+  var settled=false,ctl=('AbortController' in window)?new AbortController():null,timer=setTimeout(function(){if(settled)return;settled=true;if(ctl)ctl.abort();fallback()},12000);
+  fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw new Error(j.message||'refused');return j})})
+  .then(function(){if(settled)return;settled=true;clearTimeout(timer);var d=document.createElement('div');d.className='f-done';d.setAttribute('tabindex','-1');var h=document.createElement('h3');h.textContent='Thank you, '+val('name').split(' ')[0]+'. Your message is with us.';var p=document.createElement('p');p.textContent='Your free preview will reach you from '+MAIL+' within 24 hours.';d.appendChild(h);d.appendChild(p);f.replaceChildren(d);d.focus()})
+  .catch(function(err){if(settled)return;settled=true;clearTimeout(timer);
+   if(!KEY&&!native&&err&&err.name==='TypeError'&&location.protocol.indexOf('http')===0){native=true;say('Sending\u2026');try{HTMLFormElement.prototype.submit.call(f)}catch(x){}setTimeout(fallback,5000);return}
+   fallback()})})
+ if(location.hash==='#sent'){var d=document.createElement('div');d.className='f-done';var h=document.createElement('h3');h.textContent='Thank you. Your message is with us.';var p=document.createElement('p');p.textContent='Your free preview will reach you from '+MAIL+' within 24 hours.';d.appendChild(h);d.appendChild(p);f.replaceChildren(d)}
+}
 })();
+
 /* Shelf test: make your pack stand out among plain ones */
 (function(){const g=document.getElementById('shelfGame');if(!g)return;
 const body=g.querySelector('#packBody'),top=g.querySelector('#packTop'),label=g.querySelector('#packLabel'),pk=g.querySelector('#myPack'),svg=g.querySelector('svg');
