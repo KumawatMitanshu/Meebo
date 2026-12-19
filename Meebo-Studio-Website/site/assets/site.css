@@ -722,7 +722,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 .faq-g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6)}
 
 /* packaging game: a contained object, not a full-width panel */
-.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,56px);align-items:center;max-width:1050px;margin-inline:auto}
+.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,56px);align-items:start;max-width:1050px;margin-inline:auto}
 .pk-row{max-width:400px}
 .game{padding:clamp(14px,2vw,22px)}
 .g-top p{font-size:17px}
@@ -746,7 +746,7 @@ fieldset.fld{border:0;margin:0;padding:0}
   .plates .plate-row:nth-child(even) .wk-media{order:0}
   .teaser{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
   .faq-g{grid-template-columns:minmax(0,1fr)}
-  .svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,44%)}
+  .svc-pair{grid-template-columns:minmax(0,1fr)}
   .pk-row{max-width:400px}
   .foot-g{grid-template-columns:1fr 1fr}
   .foot-g>.foot-id{grid-column:1/-1}
@@ -813,3 +813,11 @@ fieldset.fld{border:0;margin:0;padding:0}
 .foot-chat .wa-chat{margin:0;width:100%;justify-self:center}
 @media(max-width:960px){.foot-chat{grid-template-columns:1fr 1fr}.foot-chat>.foot-id,.foot-chat>.wa-chat{grid-column:1/-1}.foot-chat>.wa-chat{justify-self:start}}
 @media(max-width:640px){.foot-chat>.wa-chat{display:block;max-width:420px}}
+
+/* Packaging deliverables */
+.svc-pair .svc-short{padding:0;margin:0}
+.svc-pair .svc-short .lede{max-width:46ch;margin:0}
+.svc-pair .ticks{margin-top:var(--s5);max-width:46ch}
+.svc-pair .more-row{margin-top:var(--s4)}
+.svc-pair .pk-row{justify-self:end;width:100%}
+@media(max-width:960px){.svc-pair .pk-row{justify-self:start;max-width:400px}}

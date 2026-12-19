@@ -73,22 +73,23 @@ if(rl){var cards=$$('.pc',rl),gap=function(){return parseFloat(getComputedStyle(
 
 /* identity lens: pick a project, then a way of looking at it */
 var lens=$('#lens');
-if(lens){var D=JSON.parse($('#lensData').textContent),k=Object.keys(D)[0],f='idea';
+if(lens){var D=JSON.parse($('#lensData').textContent),k=Object.keys(D)[0],lf='idea';
+ $('img',lens).forEach(function(i){i.loading='eager';i.decoding='sync'});
  var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
  var ink=function(h){var n=parseInt(h.slice(1),16);return (.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255>.6?'#121212':'#FAFAFA'};
  var draw=function(){var p=D[k];lens.style.setProperty('--b',p.b);
-  var L={};$$('.ln-l',lens).forEach(function(l){L[l.dataset.l]=l;l.classList.toggle('on',l.dataset.l===f)});
+  var L={};$$('.ln-l',lens).forEach(function(l){L[l.dataset.l]=l;l.classList.toggle('on',l.dataset.l===lf)});
   $('img',L.idea).src=p.d;$('img',L.type).src=p.d2;$('img',L.phone).src=p.m;
   $('.ln-bands',lens).innerHTML=p.sw.map(function(c){return '<div style="background:'+c[1]+';color:'+ink(c[1])+'"><b>'+esc(c[0])+'</b><small>'+c[1]+'</small></div>'}).join('');
   var t=$('.ln-text',lens);
-  if(f==='idea')t.innerHTML='<p class="ln-big">'+esc(p.idea)+'</p>';
-  else if(f==='colour')t.innerHTML='<div class="ln-rows">'+p.sw.map(function(c){return '<div><i style="background:'+c[1]+'"></i><span>'+esc(c[0])+'</span><small>'+c[1]+'</small></div>'}).join('')+'</div>';
-  else if(f==='type')t.innerHTML='<div class="ln-ty">'+p.ty.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>'+(p.note?'<p class="ln-note">'+esc(p.note)+'</p>':'');
+  if(lf==='idea')t.innerHTML='<p class="ln-big">'+esc(p.idea)+'</p>';
+  else if(lf==='colour')t.innerHTML='<div class="ln-rows">'+p.sw.map(function(c){return '<div><i style="background:'+c[1]+'"></i><span>'+esc(c[0])+'</span><small>'+c[1]+'</small></div>'}).join('')+'</div>';
+  else if(lf==='type')t.innerHTML='<div class="ln-ty">'+p.ty.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>'+(p.note?'<p class="ln-note">'+esc(p.note)+'</p>':'');
   else t.innerHTML='<p class="ln-big">'+esc(p.phone||'Built for the phone first, because that is where most people meet it.')+'</p>';
   $('.ln-name',lens).textContent=p.name;$('.ln-where',lens).textContent=p.where;$('.ln-link',lens).href=p.href};
  var group=function(sel,attr,set){var g=$(sel,lens);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b)});set(b.dataset[attr]);draw()});
   g.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=$$('button',g),i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click()})};
- group('.ln-brands','k',function(v){k=v});group('.ln-facets','f',function(v){f=v});
+ group('.ln-brands','k',function(v){k=v});group('.ln-facets','f',function(v){lf=v});
  Object.keys(D).forEach(function(x){['d','d2','m'].forEach(function(t){var i=new Image();i.src=D[x][t]})});
  draw()}
 
