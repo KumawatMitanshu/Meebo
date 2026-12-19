@@ -807,3 +807,9 @@ fieldset.fld{border:0;margin:0;padding:0}
 }
 @media (max-width:960px){.foot-g>ul{grid-column:auto}}
 @media (max-width:640px){.wa-chat{display:none}}
+
+/* Footer chat, centered between studio identity and links */
+.foot-chat{grid-template-columns:minmax(0,1fr) minmax(0,420px) auto auto;gap:clamp(20px,3vw,48px);align-items:start}
+.foot-chat .wa-chat{margin:0;width:100%;justify-self:center}
+@media(max-width:960px){.foot-chat{grid-template-columns:1fr 1fr}.foot-chat>.foot-id,.foot-chat>.wa-chat{grid-column:1/-1}.foot-chat>.wa-chat{justify-self:start}}
+@media(max-width:640px){.foot-chat>.wa-chat{display:block;max-width:420px}}
