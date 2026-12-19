@@ -3,7 +3,7 @@
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var root=document.documentElement;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var store={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 
 /* light and dark: follows the device until the visitor picks one, then remembers it */
 var dark=matchMedia('(prefers-color-scheme: dark)');
@@ -13,7 +13,7 @@ function paintTheme(){var t=current();$$('.theme').forEach(function(b){b.setAttr
 $$('.theme').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var n=current()==='dark'?'light':'dark';root.dataset.theme=n;store.set('mb-theme',n);paintTheme()})});
 if(dark.addEventListener)dark.addEventListener('change',paintTheme);
 paintTheme();
-window.mbTheme=function(t){if(t){root.dataset.theme=t;store.set('mb-theme',t)}else{delete root.dataset.theme;try{localStorage.removeItem('mb-theme')}catch(e){}}paintTheme()};
+window.mbTheme=function(t){if(t){root.dataset.theme=t;store.set('mb-theme',t)}else{delete root.dataset.theme;try{sessionStorage.removeItem('mb-theme')}catch(e){}}paintTheme()};
 
 /* opening signature: plays once per visit, any tap or key skips it */
 var intro=$('#intro');
@@ -25,13 +25,14 @@ if(intro&&root.classList.contains('mb-intro')){
 }
 
 /* smooth scrolling */
-if(window.Lenis&&!reduce){var l=new Lenis({lerp:.1,smoothWheel:true});window.__lenis=l;var raf=function(t){l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+var touchOS=/iPad|iPhone|iPod|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(window.Lenis&&!reduce&&!touchOS){var l=new Lenis({lerp:.11,smoothWheel:true,wheelMultiplier:1,syncTouch:false});window.__lenis=l;var raf=function(t){l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 
 /* nav */
 var nav=$('#nav'),tog=nav&&$('.mtoggle',nav);
 if(tog){tog.addEventListener('click',function(){var o=nav.classList.toggle('open');tog.setAttribute('aria-expanded',o);tog.textContent=o?'Close':'Menu';if(window.__lenis){o?__lenis.stop():__lenis.start()}root.style.overflow=o?'hidden':''});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))tog.click()})}
-var onScroll=function(){nav&&nav.classList.toggle('scrolled',scrollY>10)};addEventListener('scroll',onScroll,{passive:true});onScroll();
+var scr=null,onScroll=function(){var s=scrollY>10;if(s!==scr&&nav){scr=s;nav.classList.toggle('scrolled',s)}};addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* in-page anchors glide with Lenis */
 $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var el=$(id);if(!el)return;e.preventDefault();if(window.__lenis){__lenis.scrollTo(el,{offset:-80})}else{scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:reduce?'auto':'smooth'})}history.replaceState(null,'',id)})});
@@ -49,11 +50,26 @@ if(strip){var items=$$('.si',strip);
  strip.addEventListener('click',function(e){if(moved>4){e.preventDefault();moved=0}},true);
 }
 
-/* every project rail: buttons step one card, arrow keys work when it has focus */
-var rl=$('#rail');
-if(rl){var go=function(d){var c=$('.pc',rl);var w=c?c.getBoundingClientRect().width+16:320;rl.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
- $$('[data-rail]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.rail)})});
- rl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})}
+/* more work carousel: slides by itself, and the featured project follows its first card */
+var rl=$('#rail'),feat=$('#feat');
+if(rl){var cards=$$('.pc',rl),gap=function(){return parseFloat(getComputedStyle(rl).columnGap)||16},cw=function(){return cards[0].getBoundingClientRect().width+gap()};
+ var go=function(d){var max=rl.scrollWidth-rl.clientWidth-4;if(d>0&&rl.scrollLeft>=max){rl.scrollTo({left:0})}else rl.scrollBy({left:d*cw()})};
+ $$('[data-rail]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.rail);hold()})});
+ rl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1);hold()}if(e.key==='ArrowLeft'){e.preventDefault();go(-1);hold()}});
+ var cur=-1,setFeat=function(i){if(!feat||i===cur||!cards[i])return;var first=cur<0;cur=i;cards.forEach(function(c,k){c.setAttribute('aria-current',k===i)});if(first)return;var c=cards[i].dataset,w=$('.wk',feat);
+  feat.classList.add('swap');setTimeout(function(){var m=$('.wk-media',w);m.href=cards[i].href;m.style.setProperty('--b',c.b);m.classList.toggle('logo-f',!c.m);$('.d',m).src=c.d;var ph=$('.ph',m);if(ph){ph.hidden=!c.m;if(c.m)ph.src=c.m}
+   var h=$('h3 a',w);h.textContent=c.name;h.href=cards[i].href;$('.idea',w).textContent=c.idea;$('.f-meta',w).textContent=c.meta;$('.f-kind',w).textContent=c.kind;$('.wk-t > .lnk',w).href=cards[i].href;feat.classList.remove('swap')},reduce?0:300)};
+ var first=function(){var x=rl.getBoundingClientRect().left+parseFloat(getComputedStyle(rl).paddingLeft),best=0,bd=1e9;cards.forEach(function(c,k){var d=Math.abs(c.getBoundingClientRect().left-x);if(d<bd){bd=d;best=k}});return best};
+ var st;rl.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){setFeat(first())},140)},{passive:true});
+ setFeat(0);
+ /* auto-advance every 4.5s while on screen, paused while the visitor is using it */
+ var paused=false,timer=null,seen=false,holdT;
+ var hold=function(){paused=true;clearTimeout(holdT);holdT=setTimeout(function(){paused=false},9000)};
+ ['pointerdown','touchstart','wheel','focusin'].forEach(function(ev){rl.addEventListener(ev,hold,{passive:true})});
+ if(feat)['pointerenter','focusin'].forEach(function(ev){feat.addEventListener(ev,hold)});
+ if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:0}).observe(rl.closest('section')||rl);
+  timer=setInterval(function(){if(seen&&!paused&&!document.hidden)go(1)},4500)}
+}
 
 /* identity lens: pick a project, then a way of looking at it */
 var lens=$('#lens');
@@ -89,7 +105,7 @@ $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){if(!
 
 /* sign-off pops once when you reach the very end */
 var so=$('.signoff');
-if(so&&!reduce){var done=false,chk=function(){if(done)return;if(innerHeight+scrollY>=root.scrollHeight-40){done=true;so.classList.add('pop')}};addEventListener('scroll',chk,{passive:true});chk()}
+if(so&&!reduce&&'IntersectionObserver' in window){var so_o=new IntersectionObserver(function(es){if(es[0].isIntersecting){so.classList.add('pop');so_o.disconnect()}},{threshold:1});so_o.observe(so)}
 
 /* contact form.
    Sends with Web3Forms when the form carries data-w3f (an access key), otherwise with FormSubmit's AJAX endpoint.
@@ -106,7 +122,7 @@ if(f){var msg=$('#f-msg'),send=$('#f-send'),KEY=f.dataset.w3f||'',MAIL='hello@me
  var native=false;
  var fallback=function(){var sub=encodeURIComponent('Enquiry from '+val('name')),body=encodeURIComponent(val('message')+'\n\n'+val('name')+'\n'+val('email')+(val('phone')?'\n'+val('phone'):'')+(val('link')?'\n'+val('link'):'')+(needs()?'\nNeeds: '+needs():''));
   send.disabled=false;send.textContent='Send enquiry';
-  say('Your message couldn\u2019t be sent, but nothing is lost: it\u2019s still in the form. Please email it to <b>'+MAIL+'</b> (<a class="lnk" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">open it in your email app</a>) or <a class="lnk" href="https://wa.me/919303011969" target="_blank" rel="noopener">send it on WhatsApp</a>.',true)};
+  say('Your message couldn\u2019t be sent, but nothing is lost: it\u2019s still in the form. Please email it to <b>'+MAIL+'</b> (<a class="lnk" href="mailto:'+MAIL+'?subject='+sub+'&body='+body+'">open it in your email app</a>) or <a class="lnk" href="https://wa.me/919303011969?text='+encodeURIComponent('Hi Meebo Studio! The form on your website didn\u2019t go through, so here is my message: '+val('message')+' ('+val('name')+')')+'" target="_blank" rel="noopener">send it on WhatsApp</a>.',true)};
  f.addEventListener('submit',function(e){e.preventDefault();
   var bad=Object.keys(rules).filter(function(n){return !check(n)});
   if(bad.length){f.elements[bad[0]].focus();say('Please check the highlighted '+(bad.length>1?'fields':'field')+'.',true);return}

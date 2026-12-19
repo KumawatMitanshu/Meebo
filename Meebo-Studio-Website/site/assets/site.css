@@ -699,3 +699,111 @@ fieldset.fld{border:0;margin:0;padding:0}
 .sh+.posts{border-top:0}
 @media (max-width:960px){.svc-pair{grid-template-columns:minmax(0,1fr);gap:var(--s5)}}
 @media (max-width:640px){.teaser img{max-width:300px}}
+
+/* ---------- v8.3: tighter rhythm, composed blocks, smaller game ---------- */
+:root{--s6:clamp(32px,4vw,52px);--s7:clamp(48px,6vw,80px);--s8:clamp(72px,8vw,112px)}
+
+/* featured projects on the home page use the same composed rows as the work page */
+.plates{display:grid;gap:var(--s7);margin-top:var(--s6)}
+.plate-row{align-items:center}
+.plates .plate-row:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.plates .plate-row:nth-child(even) .wk-media{order:2}
+.plate-row .wk-t h3{font-family:var(--disp);font-weight:400;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.012em}
+.plate-row .wk-t h3 a{text-decoration:none}
+.plate-row .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:var(--s3);font-size:14px;color:var(--faint);font-family:var(--sans)}
+.plate-row .lnk{display:inline-block;margin-top:var(--s3);font-size:15px}
+
+/* studio teaser: portrait sized to the text beside it */
+.teaser{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center;gap:var(--s6)}
+.teaser img{max-height:460px}
+.teaser>div{max-width:560px}
+
+/* faq: narrower aside so the answers carry the width */
+.faq-g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6)}
+
+/* packaging game: a contained object, not a full-width panel */
+.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:var(--s6);align-items:center}
+.pk-row{max-width:500px}
+.game{padding:clamp(14px,2vw,22px)}
+.g-top p{font-size:17px}
+.g-score b{font-size:26px}
+.g-meter{margin:10px 0 14px}
+.g-ctrl{margin-top:10px;gap:6px}
+.sw{width:28px;height:28px}
+.chip-s{padding:5px 10px;font-size:13px}
+
+/* contact: both columns end together */
+.ct-g{align-items:start}
+.ct-g .alt{margin-top:var(--s5)}
+
+/* footer: the description sits with the logo it describes */
+.foot-g{grid-template-columns:minmax(0,1.4fr) auto auto;gap:var(--s6)}
+.foot-id{display:grid;gap:var(--s3);justify-items:start}
+.foot-id p{max-width:40ch}
+
+@media (max-width:960px){
+  .plates .plate-row,.plates .plate-row:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .plates .plate-row:nth-child(even) .wk-media{order:0}
+  .teaser{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+  .faq-g{grid-template-columns:minmax(0,1fr)}
+  .svc-pair{grid-template-columns:minmax(0,1fr)}
+  .pk-row{max-width:520px}
+  .foot-g{grid-template-columns:1fr 1fr}
+  .foot-g>.foot-id{grid-column:1/-1}
+}
+@media (min-width:961px) and (max-width:1180px){
+  .nav ul{gap:18px}
+  .nav .wrap{gap:18px}
+  .nav ul a{font-size:14.5px}
+}
+@media (max-width:640px){
+  :root{--s8:64px;--s7:44px;--s6:30px}
+  .teaser{grid-template-columns:minmax(0,1fr)}
+  .teaser img{max-width:280px;max-height:none}
+  .foot-g{grid-template-columns:1fr 1fr}
+  .g-top p{font-size:16px}
+}
+/* lens heading reads as one block under the section intro */
+.lens .fan-head{display:block}
+.lens .fan-head p{margin-top:10px;max-width:62ch;text-align:left}
+.lens{margin-top:var(--s5)}
+/* reels: phone-sized, not poster-sized */
+.reels{max-width:900px}
+@media (max-width:640px){.reels{max-width:none}}
+
+/* ---------- v8.4 ---------- */
+/* featured project follows the first card of the carousel */
+.feat .wk{transition:opacity .35s ease}
+.feat.swap .wk{opacity:0}
+.feat .wk-media.logo-f{display:grid;place-items:center;aspect-ratio:16/10}
+.feat .wk-media.logo-f .d{width:62%;box-shadow:none}
+.pc[aria-current="true"] .pc-m{box-shadow:0 0 0 2px var(--ink)}
+.rail{scroll-behavior:smooth}
+@media (max-width:640px){.plates{display:grid}}
+
+/* sample WhatsApp chat: fills the space under the contact details */
+.wa-chat{display:block;margin-top:var(--s5);max-width:420px;border-radius:var(--r);overflow:hidden;text-decoration:none;background:light-dark(#EFEAE2,#0B141A);box-shadow:var(--lift);color:light-dark(#111B21,#E9EDEF)}
+.wc-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:light-dark(#F0F2F5,#202C33)}
+.wc-head .wa-i{width:20px;height:20px}
+.wc-head b{font-weight:600;font-size:14.5px}
+.wc-head small{margin-left:auto;font-size:12px;color:light-dark(#667781,#8696A0)}
+.wc-body{display:grid;gap:8px;padding:14px}
+.wc-b{max-width:84%;padding:8px 11px;border-radius:10px;font-size:14px;line-height:1.45}
+.wc-b.out{justify-self:end;background:light-dark(#D9FDD3,#005C4B);border-top-right-radius:3px}
+.wc-b.in{justify-self:start;background:light-dark(#FFFFFF,#202C33);border-top-left-radius:3px}
+.wc-foot{display:block;padding:10px 14px 12px;font-size:12.5px;color:light-dark(#667781,#8696A0);border-top:1px solid light-dark(rgba(0,0,0,.06),rgba(255,255,255,.06))}
+.wc-foot u{color:light-dark(#111B21,#E9EDEF);text-underline-offset:3px}
+@media (hover:hover){.wa-chat:hover{transform:translateY(-2px)}.wa-chat{transition:transform .3s}}
+
+/* footer: links close to the logo column, no dead middle on desktop; two columns on phones */
+.foot-g{grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(40px,6vw,96px)}
+.foot-g>ul:first-of-type{justify-self:end}
+@media (max-width:640px){
+  .foot-g{grid-template-columns:1fr 1fr;row-gap:var(--s5)}
+  .foot-g>.foot-id{grid-column:1/-1}
+  .foot-g>ul:first-of-type{justify-self:start}
+  .fbar{gap:8px 18px}
+  .wa-chat{max-width:none}
+}
+@media (max-width:960px){.foot-g>ul{grid-column:auto}}
+@media (max-width:640px){.wa-chat{display:none}}
