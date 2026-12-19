@@ -701,7 +701,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 @media (max-width:640px){.teaser img{max-width:300px}}
 
 /* ---------- v8.3: tighter rhythm, composed blocks, smaller game ---------- */
-:root{--s6:clamp(28px,3.5vw,44px);--s7:clamp(40px,5vw,64px);--s8:clamp(52px,6vw,80px)}
+:root{--s6:clamp(32px,4vw,52px);--s7:clamp(48px,6vw,80px);--s8:clamp(72px,8vw,112px)}
 
 /* featured projects on the home page use the same composed rows as the work page */
 .plates{display:grid;gap:var(--s7);margin-top:var(--s6)}
@@ -714,16 +714,16 @@ fieldset.fld{border:0;margin:0;padding:0}
 .plate-row .lnk{display:inline-block;margin-top:var(--s3);font-size:15px}
 
 /* studio teaser: portrait sized to the text beside it */
-.teaser{grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);max-width:1050px;margin-inline:auto}
-.teaser img{max-height:340px}
-.teaser>div{max-width:680px}.teaser h2{max-width:24ch;font-size:clamp(28px,3vw,44px)}.teaser p{max-width:65ch}
+.teaser{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center;gap:var(--s6)}
+.teaser img{max-height:460px}
+.teaser>div{max-width:560px}
 
 /* faq: narrower aside so the answers carry the width */
 .faq-g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6)}
 
 /* packaging game: a contained object, not a full-width panel */
-.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,56px);align-items:start;max-width:1050px;margin-inline:auto}
-.pk-row{max-width:400px}
+.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:var(--s6);align-items:center}
+.pk-row{max-width:500px}
 .game{padding:clamp(14px,2vw,22px)}
 .g-top p{font-size:17px}
 .g-score b{font-size:26px}
@@ -744,10 +744,10 @@ fieldset.fld{border:0;margin:0;padding:0}
 @media (max-width:960px){
   .plates .plate-row,.plates .plate-row:nth-child(even){grid-template-columns:minmax(0,1fr)}
   .plates .plate-row:nth-child(even) .wk-media{order:0}
-  .teaser{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
+  .teaser{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
   .faq-g{grid-template-columns:minmax(0,1fr)}
   .svc-pair{grid-template-columns:minmax(0,1fr)}
-  .pk-row{max-width:400px}
+  .pk-row{max-width:520px}
   .foot-g{grid-template-columns:1fr 1fr}
   .foot-g>.foot-id{grid-column:1/-1}
 }
@@ -757,9 +757,9 @@ fieldset.fld{border:0;margin:0;padding:0}
   .nav ul a{font-size:14.5px}
 }
 @media (max-width:640px){
-  :root{--s8:48px;--s7:36px;--s6:26px}
-  .teaser,.svc-pair{grid-template-columns:minmax(0,1fr)}
-  .teaser img{max-width:240px;max-height:none}.teaser,.svc-pair{gap:20px}.teaser h2{max-width:none}.pk-row{width:100%;margin-inline:auto}
+  :root{--s8:64px;--s7:44px;--s6:30px}
+  .teaser{grid-template-columns:minmax(0,1fr)}
+  .teaser img{max-width:280px;max-height:none}
   .foot-g{grid-template-columns:1fr 1fr}
   .g-top p{font-size:16px}
 }
@@ -807,17 +807,12 @@ fieldset.fld{border:0;margin:0;padding:0}
 }
 @media (max-width:960px){.foot-g>ul{grid-column:auto}}
 @media (max-width:640px){.wa-chat{display:none}}
-
-/* Footer chat, centered between studio identity and links */
-.foot-chat{grid-template-columns:minmax(0,1fr) minmax(0,420px) auto auto;gap:clamp(20px,3vw,48px);align-items:start}
-.foot-chat .wa-chat{margin:0;width:100%;justify-self:center}
-@media(max-width:960px){.foot-chat{grid-template-columns:1fr 1fr}.foot-chat>.foot-id,.foot-chat>.wa-chat{grid-column:1/-1}.foot-chat>.wa-chat{justify-self:start}}
-@media(max-width:640px){.foot-chat>.wa-chat{display:block;max-width:420px}}
-
-/* Packaging deliverables */
+/* v8.5: packaging text sits at the top of its column, beside the game, not floating in the middle */
+.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:start;gap:var(--s6)}
 .svc-pair .svc-short{padding:0;margin:0}
 .svc-pair .svc-short .lede{max-width:46ch;margin:0}
+.svc-pair .pk-row{justify-self:end;width:100%}
+@media (max-width:960px){.svc-pair .pk-row{justify-self:start}}
 .svc-pair .ticks{margin-top:var(--s5);max-width:46ch}
 .svc-pair .more-row{margin-top:var(--s4)}
-.svc-pair .pk-row{justify-self:end;width:100%}
-@media(max-width:960px){.svc-pair .pk-row{justify-self:start;max-width:400px}}
+@media (max-width:960px){.svc-pair{grid-template-columns:minmax(0,1fr)}.svc-pair .pk-row{max-width:520px}}

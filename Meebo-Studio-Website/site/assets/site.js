@@ -74,12 +74,13 @@ if(rl){var cards=$$('.pc',rl),gap=function(){return parseFloat(getComputedStyle(
 /* identity lens: pick a project, then a way of looking at it */
 var lens=$('#lens');
 if(lens){var D=JSON.parse($('#lensData').textContent),k=Object.keys(D)[0],lf='idea';
- $('img',lens).forEach(function(i){i.loading='eager';i.decoding='sync'});
+ $$('img',lens).forEach(function(i){i.loading='eager';i.decoding='sync'});
+ var setSrc=function(img,src){if(img.getAttribute('src')!==src){img.removeAttribute('loading');img.src=src}};
  var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
  var ink=function(h){var n=parseInt(h.slice(1),16);return (.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255>.6?'#121212':'#FAFAFA'};
  var draw=function(){var p=D[k];lens.style.setProperty('--b',p.b);
   var L={};$$('.ln-l',lens).forEach(function(l){L[l.dataset.l]=l;l.classList.toggle('on',l.dataset.l===lf)});
-  $('img',L.idea).src=p.d;$('img',L.type).src=p.d2;$('img',L.phone).src=p.m;
+  setSrc($('img',L.idea),p.d);setSrc($('img',L.type),p.d2);setSrc($('img',L.phone),p.m);
   $('.ln-bands',lens).innerHTML=p.sw.map(function(c){return '<div style="background:'+c[1]+';color:'+ink(c[1])+'"><b>'+esc(c[0])+'</b><small>'+c[1]+'</small></div>'}).join('');
   var t=$('.ln-text',lens);
   if(lf==='idea')t.innerHTML='<p class="ln-big">'+esc(p.idea)+'</p>';
