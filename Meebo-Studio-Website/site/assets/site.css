@@ -701,7 +701,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 @media (max-width:640px){.teaser img{max-width:300px}}
 
 /* ---------- v8.3: tighter rhythm, composed blocks, smaller game ---------- */
-:root{--s6:clamp(32px,4vw,52px);--s7:clamp(48px,6vw,80px);--s8:clamp(72px,8vw,112px)}
+:root{--s6:clamp(28px,3.5vw,44px);--s7:clamp(40px,5vw,64px);--s8:clamp(52px,6vw,80px)}
 
 /* featured projects on the home page use the same composed rows as the work page */
 .plates{display:grid;gap:var(--s7);margin-top:var(--s6)}
@@ -714,16 +714,16 @@ fieldset.fld{border:0;margin:0;padding:0}
 .plate-row .lnk{display:inline-block;margin-top:var(--s3);font-size:15px}
 
 /* studio teaser: portrait sized to the text beside it */
-.teaser{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center;gap:var(--s6)}
-.teaser img{max-height:460px}
-.teaser>div{max-width:560px}
+.teaser{grid-template-columns:minmax(0,32%) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,76px)}
+.teaser img{max-height:380px}
+.teaser>div{max-width:680px}
 
 /* faq: narrower aside so the answers carry the width */
 .faq-g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6)}
 
 /* packaging game: a contained object, not a full-width panel */
-.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:var(--s6);align-items:center}
-.pk-row{max-width:500px}
+.svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
+.pk-row{max-width:400px}
 .game{padding:clamp(14px,2vw,22px)}
 .g-top p{font-size:17px}
 .g-score b{font-size:26px}
@@ -746,8 +746,8 @@ fieldset.fld{border:0;margin:0;padding:0}
   .plates .plate-row:nth-child(even) .wk-media{order:0}
   .teaser{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
   .faq-g{grid-template-columns:minmax(0,1fr)}
-  .svc-pair{grid-template-columns:minmax(0,1fr)}
-  .pk-row{max-width:520px}
+  .svc-pair{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+  .pk-row{max-width:400px}
   .foot-g{grid-template-columns:1fr 1fr}
   .foot-g>.foot-id{grid-column:1/-1}
 }
@@ -757,8 +757,8 @@ fieldset.fld{border:0;margin:0;padding:0}
   .nav ul a{font-size:14.5px}
 }
 @media (max-width:640px){
-  :root{--s8:64px;--s7:44px;--s6:30px}
-  .teaser{grid-template-columns:minmax(0,1fr)}
+  :root{--s8:48px;--s7:36px;--s6:26px}
+  .teaser,.svc-pair{grid-template-columns:minmax(0,1fr)}
   .teaser img{max-width:280px;max-height:none}
   .foot-g{grid-template-columns:1fr 1fr}
   .g-top p{font-size:16px}
