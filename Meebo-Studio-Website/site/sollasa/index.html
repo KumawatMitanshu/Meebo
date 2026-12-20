@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sollasa × meebostudio</title>
+<meta name="claude:search" content="A one-page website preview for Sollasa, a light refreshing spirit made to go with food. Visitors meet the five ingredients, compare it with a G&amp;T, pick a serve to watch a drawn glass fill to the recipe, and read the founders' own words. Bright fruit illustrations on cream and teal, with copper from the bottle label. A drinks brand landing page.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#46a397">
+<link rel="icon" href="/sollasa/a/fav.png">
+<link rel="preload" href="/sollasa/f/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sollasa/f/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mont;src:url(/sollasa/f/montserrat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Mont;src:url(/sollasa/f/montserrat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mont;src:url(/sollasa/f/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Fig;src:url(/sollasa/f/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fig;src:url(/sollasa/f/figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --cream:#ede9d8;--paper:#f6f3e8;--sand:#c1af93;--ink:#1a1612;--teal:#46a397;--teal-d:#2f7e74;--mint:#d7ece4;
+  --cu:linear-gradient(100deg,#f29a55 0%,#d9692a 30%,#9a3f14 52%,#d9692a 72%,#f5a868 100%);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Fig,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--teal);color:#fff}
+.cap{font:700 12px/1 Mont,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.h{font-family:Mont,sans-serif;font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:700 13px/1 Mont,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:17px 24px;border-radius:2px;border:0;cursor:pointer;transition:transform .25s,background-color .25s,color .25s}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-d)}
+.btn-ink{background:var(--ink);color:var(--cream)}.btn-ink:hover{background:#000}
+.btn-line{box-shadow:inset 0 0 0 1.5px currentColor;background:none}.btn-line:hover{background:var(--ink);color:var(--cream)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+svg.ing{display:block;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ingredient drawings, in the label's bold-line style -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mandarin" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="#f0882a" stroke="#1a1612" stroke-width="3"/>
+      <circle cx="50" cy="50" r="37" fill="#ffbd6e"/>
+      <g stroke="#fff4e2" stroke-width="3.2" stroke-linecap="round"><path d="M50 15v70M15 50h70M25 25l50 50M75 25 25 75"/></g>
+      <circle cx="50" cy="50" r="5" fill="#fff4e2"/>
+    </symbol>
+    <symbol id="i-lime" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="#7fbf3f" stroke="#1a1612" stroke-width="3"/>
+      <circle cx="50" cy="50" r="37" fill="#d9f0a0"/>
+      <g stroke="#f6fbe6" stroke-width="3.2" stroke-linecap="round"><path d="M50 15v70M19.7 32.5l60.6 35M19.7 67.5l60.6-35"/></g>
+      <circle cx="50" cy="50" r="5" fill="#f6fbe6"/>
+    </symbol>
+    <symbol id="i-lychee" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="#d9475e" stroke="#1a1612" stroke-width="3"/>
+      <g fill="none" stroke="#a52a40" stroke-width="2.4"><path d="M14 40l6-5 6 5M78 30l6-5 6 5M10 60l6-5 6 5M80 62l6-5 6 5M36 12l6-5 6 5M56 88l6-5 6 5M30 84l6-5 6 5M60 10l6-5 6 5"/></g>
+      <ellipse cx="50" cy="51" rx="30" ry="32" fill="#fbf6ec" stroke="#1a1612" stroke-width="2.4"/>
+      <ellipse cx="50" cy="53" rx="11" ry="14" fill="#6b3a1e"/>
+      <ellipse cx="46" cy="48" rx="3" ry="4.5" fill="#a0673f"/>
+    </symbol>
+    <symbol id="i-mint" viewBox="0 0 100 100">
+      <path d="M50 92C49 70 50 50 52 30" fill="none" stroke="#1a1612" stroke-width="3" stroke-linecap="round"/>
+      <path d="M50 58C26 60 10 44 12 22c22 0 38 14 38 36z" fill="#5fb36a" stroke="#1a1612" stroke-width="3"/>
+      <path d="M52 46c4-22 22-36 40-32-2 22-18 34-40 32z" fill="#86c97a" stroke="#1a1612" stroke-width="3"/>
+      <path d="M48 54C36 46 26 36 20 28M54 42c10-10 20-18 30-22" fill="none" stroke="#2f6b3a" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-cardamom" viewBox="0 0 100 100">
+      <g transform="rotate(-28 50 50)">
+        <ellipse cx="50" cy="38" rx="17" ry="32" fill="#9cc46b" stroke="#1a1612" stroke-width="3"/>
+        <path d="M50 8v60M40 14c-4 16-4 32 0 48M60 14c4 16 4 32 0 48" fill="none" stroke="#5e8a37" stroke-width="2"/>
+        <path d="M50 6l-4-6h8z" fill="#1a1612"/>
+      </g>
+      <g transform="rotate(34 50 50)">
+        <ellipse cx="62" cy="70" rx="13" ry="24" fill="#b6d68a" stroke="#1a1612" stroke-width="3"/>
+        <path d="M62 48v44M55 54c-3 12-3 22 0 32M69 54c3 12 3 22 0 32" fill="none" stroke="#5e8a37" stroke-width="2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}
+#gate.off{opacity:0;visibility:hidden}
+#gate .sun{width:min(360px,78vw);aspect-ratio:2/1;background:var(--cu);border-radius:0 0 999px 999px;display:flex;align-items:center;justify-content:center;margin-bottom:34px}
+#gate .sun img{width:56%}
+#gate p{max-width:30ch;font-size:19px;margin-bottom:26px}
+#gate .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#gate small{display:block;margin-top:24px;font-size:13px;color:#6d6455}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gq">
+  <div class="sun"><img src="/sollasa/a/logo.png" alt="Sollasa"></div>
+  <p id="gq">Welcome. Are you of legal drinking age in your country of residence?</p>
+  <div class="row"><button class="btn btn-teal" id="yes">Yes, I am</button><a class="btn btn-line" href="https://www.drinkaware.co.uk/" rel="noopener">No</a></div>
+  <small>Please enjoy Sollasa responsibly.</small>
+</div>
+
+<!-- header + hero -->
+<style>
+.stripe{height:7px;background:var(--teal)}
+header{position:absolute;top:7px;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:0 var(--pad)}
+header nav{display:flex;gap:26px;padding-top:30px}
+header nav a{text-decoration:none;font:700 13px/1 Mont,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+header nav a:hover{color:var(--teal-d)}
+.sun-top{width:clamp(210px,26vw,380px);aspect-ratio:2/1.02;background:var(--cu);border-radius:0 0 999px 999px;display:flex;justify-content:center;padding-top:clamp(18px,2.2vw,32px);box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.sun-top img{width:62%;height:auto;align-self:flex-start}
+header .right{display:flex;justify-content:flex-end;padding-top:20px}
+header .right .btn{padding:14px 18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;background:var(--paper);position:relative}
+.hero .txt{align-self:end;padding:clamp(150px,20vh,210px) var(--pad) clamp(44px,9vh,96px);max-width:700px}
+.hero h1{font-size:clamp(40px,5.2vw,80px);margin:16px 0 20px}
+.hero h1 span{color:var(--teal-d)}
+.hero p{font-size:clamp(17px,1.4vw,20px);max-width:34ch;color:#3d362c;margin-bottom:28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ph{background:url(/sollasa/a/hero.jpg) center 45%/cover no-repeat;position:relative}
+.float{position:absolute;z-index:3;pointer-events:none}
+.float svg{width:100%;height:100%;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
+@keyframes pop{from{transform:scale(.3) rotate(-40deg);opacity:0}}
+.float{left:50%;translate:-50% 0;aspect-ratio:1}
+.f1{width:clamp(76px,8vw,124px);top:30%;rotate:-12deg}
+.f2{width:clamp(60px,6vw,96px);top:52%;rotate:18deg;translate:-30% 0}
+.f4{width:clamp(66px,6.4vw,104px);bottom:9%;rotate:-16deg}
+@media (max-width:860px){
+  header{grid-template-columns:1fr auto}
+  header nav{display:none}
+  .sun-top{width:180px}
+  header .right{padding-top:14px}
+  header .right .btn{padding:12px 14px;font-size:11px}
+  .hero{grid-template-columns:1fr;grid-template-rows:58svh auto}
+  .hero .ph{order:-1}
+  .hero .txt{padding:50px var(--pad) 52px}
+  .float{translate:none;left:auto}
+  .f1{width:76px;right:7%;top:calc(58svh - 40px)}
+  .f2{width:60px;left:5%;top:calc(58svh - 30px)}
+  .f4{width:64px;right:28%;bottom:auto;top:calc(58svh - 34px)}
+}
+</style>
+<div class="stripe"></div>
+<header>
+  <nav aria-label="Main"><a href="#blend">The blend</a><a href="#serve">Serves</a><a href="#story">Our story</a></nav>
+  <a class="sun-top" href="#top" aria-label="Sollasa home"><img src="/sollasa/a/logo.png" alt="Sollasa" width="268" height="124"></a>
+  <div class="right"><a class="btn btn-teal" href="https://sollasadrinks.com/products/sollasa" target="_blank" rel="noopener">Buy a bottle</a></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="txt">
+    <span class="cap">A light refreshing spirit</span>
+    <h1 class="h">The delicious spirit for <span>delicious food.</span></h1>
+    <p>Mandarin, lychee, lime, mint and cardamom, at half the alcohol of gin. Made to bring out the best in what's on your plate.</p>
+    <div class="ctas"><a class="btn btn-ink" href="#serve">Find your serve</a><a class="btn btn-line" href="#blend">What's inside</a></div>
+  </div>
+  <div class="ph" role="img" aria-label="A bottle of Sollasa and a Sollasa and tonic on a marble table"></div>
+  <div class="float f1" style="--d:.5s"><svg class="ing"><use href="#i-mandarin"/></svg></div>
+  <div class="float f2" style="--d:.65s"><svg class="ing"><use href="#i-mint"/></svg></div>
+  <div class="float f4" style="--d:.95s"><svg class="ing"><use href="#i-lychee"/></svg></div>
+</section>
+
+<!-- the blend -->
+<style>
+.blend{background:var(--teal);color:#fff;padding:clamp(80px,10vw,130px) var(--pad);position:relative;overflow:hidden}
+.blend .head{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;max-width:1240px;margin:0 auto clamp(46px,6vw,80px)}
+.blend h2{font-size:clamp(36px,5.4vw,80px)}
+.blend .head p{font-size:clamp(18px,1.6vw,21px);max-width:36ch}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,28px);max-width:1240px;margin:0 auto;list-style:none}
+.five li{background:var(--paper);color:var(--ink);padding:26px 18px 22px;text-align:center;border-radius:3px;cursor:default;transition:opacity .7s,transform .35s cubic-bezier(.2,.8,.2,1.2)}
+.five li:hover{transform:translateY(-8px)}
+.five svg{width:clamp(70px,8vw,112px);height:auto;aspect-ratio:1;margin:0 auto 18px;transition:transform .6s cubic-bezier(.2,.8,.2,1.2)}
+.five li:hover svg{transform:rotate(-18deg) scale(1.06)}
+.five h3{font:800 clamp(15px,1.3vw,19px)/1.1 Mont,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.five p{font-size:14px;color:#5b5346;margin-top:6px}
+.blend .foot{max-width:1240px;margin:clamp(34px,4vw,52px) auto 0;display:flex;gap:10px 28px;flex-wrap:wrap;font:700 13px/1.4 Mont,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.blend .foot span::before{content:"✦ ";color:#ffd9a8}
+@media (max-width:860px){
+  .blend .head{grid-template-columns:1fr}
+  .five{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:6px var(--pad) 14px;scrollbar-width:none}
+  .five::-webkit-scrollbar{display:none}
+  .five li{scroll-snap-align:start}
+}
+</style>
+<section class="blend" id="blend">
+  <div class="head">
+    <h2 class="h rv">A unique blend of exotic ingredients.</h2>
+    <p class="rv">Inspired by India, the home of our heritage. A citrus-forward sensation, with fresh herbs and cooling spice.</p>
+  </div>
+  <ul class="five">
+    <li class="rv"><svg class="ing"><use href="#i-mandarin"/></svg><h3>Mandarin</h3><p>Citrus-forward</p></li>
+    <li class="rv"><svg class="ing"><use href="#i-lychee"/></svg><h3>Lychee</h3><p>Exotic fruit</p></li>
+    <li class="rv"><svg class="ing"><use href="#i-lime"/></svg><h3>Lime</h3><p>Bright citrus</p></li>
+    <li class="rv"><svg class="ing"><use href="#i-mint"/></svg><h3>Mint</h3><p>Fresh herbs</p></li>
+    <li class="rv"><svg class="ing"><use href="#i-cardamom"/></svg><h3>Cardamom</h3><p>Cooling spice</p></li>
+  </ul>
+  <div class="foot rv"><span>Natural ingredients</span><span>No added sugar</span><span>No artificial flavours</span></div>
+</section>
+
+<!-- a tastier G&T -->
+<style>
+.gt{display:grid;grid-template-columns:1fr 1.3fr;background:var(--paper)}
+.gt .l{padding:clamp(70px,9vw,120px) var(--pad);align-self:center}
+.gt h2{font-size:clamp(34px,4.6vw,68px);margin:14px 0 18px}
+.gt h2 span{background:var(--cu);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gt .l p{max-width:38ch;color:#4a4236}
+.vs{background:var(--ink);color:var(--cream);padding:clamp(50px,7vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:34px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.row .lab{font:700 12px/1.3 Mont,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.track{height:54px;background:rgba(237,233,216,.08);position:relative}
+.fill{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding:0 16px;font:800 22px/1 Mont,sans-serif;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
+.fill span{transition:opacity .5s .9s;opacity:0}
+.vs.in .fill{transform:none}.vs.in .fill span{opacity:1}
+.fill.s{width:50%;background:var(--cu);color:var(--ink)}
+.fill.g{width:100%;background:#4a443b;color:var(--cream)}
+.fill.g span{font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.vs small{opacity:.6;font-size:14px}
+@media (max-width:860px){.gt{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="gt">
+  <div class="l">
+    <span class="cap rv">Half the alcohol of gin (but twice the taste)</span>
+    <h2 class="h rv">A tastier “G&amp;T” <span>has arrived.</span></h2>
+    <p class="rv">Our favourite serve is the Sollasa &amp; Tonic. It’s less than 100 calories and half the alcohol of a standard G&amp;T. So you can enjoy it long into the evening without worrying about tomorrow.</p>
+  </div>
+  <div class="vs" aria-label="Alcohol by volume compared">
+    <div class="row"><span class="lab">Sollasa</span><div class="track"><div class="fill s"><span>20%</span></div></div></div>
+    <div class="row"><span class="lab">Gin</span><div class="track"><div class="fill g"><span>Twice the alcohol</span></div></div></div>
+    <small>Alcohol by volume. Sollasa is 20% ABV, half the alcohol of gin.</small>
+  </div>
+</section>
+
+<!-- the serve (signature interaction, kept) -->
+<style>
+.serve{padding:clamp(80px,11vw,140px) var(--pad);background:var(--mint);position:relative}
+.serve .top{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
+.serve h2{font-size:clamp(34px,5vw,72px);margin-top:14px}
+.serve .top p{max-width:46ch;margin:16px auto 0;color:#3c4a44}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);max-width:1180px;margin:0 auto;align-items:center}
+.glasswrap{position:relative;display:flex;justify-content:center}
+.glasswrap svg{width:min(100%,440px);height:auto;overflow:visible}
+.liq{transform-box:view-box;transition:transform 1.1s cubic-bezier(.3,.7,.2,1),fill .6s}
+.gx{transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1.2);transform-box:fill-box;transform-origin:center}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:26px}
+.picks button{all:unset;cursor:pointer;padding:14px 16px;box-shadow:inset 0 0 0 1.5px #a9c7bb;font:700 12px/1.25 Mont,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background-color .25s,color .25s,box-shadow .25s}
+.picks button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--cream);box-shadow:none}
+.picks button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.card{background:var(--paper);padding:28px 28px 26px;border-top:6px solid var(--teal)}
+.card h3{font:800 clamp(24px,2.4vw,32px)/1.05 Mont,sans-serif;text-transform:uppercase;margin-bottom:16px}
+.card ul{list-style:none}
+.card li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #d4cab2}
+.card li b{font:700 14px/1.4 Mont,sans-serif;white-space:nowrap}
+.card .m{margin-top:14px;font-size:15px;color:#4a4236}
+.card .m:empty{display:none}
+.card a.more{display:inline-block;margin-top:18px;font:700 12px/1 Mont,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d)}
+@media (max-width:860px){.bar{grid-template-columns:1fr}.glasswrap svg{width:min(70vw,300px)}}
+</style>
+<section class="serve" id="serve">
+  <div class="top">
+    <span class="cap rv">The serve</span>
+    <h2 class="h rv">Pour one. Watch it build.</h2>
+    <p class="rv">Pick a serve and the glass fills to the recipe, measure by measure.</p>
+  </div>
+  <div class="bar">
+    <div class="glasswrap">
+      <svg viewBox="0 0 300 420" role="img" aria-label="Glass filling with the selected serve">
+        <defs>
+          <clipPath id="bowl"><path d="M58 40 C54 120 60 190 98 222 C118 240 134 246 150 248 C166 246 182 240 202 222 C240 190 246 120 242 40 Z"/></clipPath>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+        </defs>
+        <!-- ticks -->
+        <g id="ticks" font-family="Mont" font-weight="700" font-size="10" fill="#7a6f5c"></g>
+        <g clip-path="url(#bowl)">
+          <rect x="40" y="0" width="220" height="260" fill="#f7f3e6"/>
+          <rect class="liq" id="foam" x="40" y="0" width="220" height="250" fill="#fbf7ee"/>
+          <rect class="liq" id="lq2" x="40" y="0" width="220" height="250" fill="#f3e4cf"/>
+          <rect class="liq" id="lq1" x="40" y="0" width="220" height="250" fill="#e9a35f"/>
+          <rect class="liq" id="lq0" x="40" y="0" width="220" height="250" fill="#d9772f"/>
+          <g id="ice" opacity=".55">
+            <rect x="96" y="150" width="40" height="38" rx="6" fill="#fff" transform="rotate(-12 116 169)"/>
+            <rect x="150" y="164" width="44" height="40" rx="6" fill="#fff" transform="rotate(14 172 184)"/>
+            <rect x="122" y="196" width="36" height="32" rx="6" fill="#fff" transform="rotate(4 140 212)"/>
+          </g>
+          <rect x="40" y="0" width="220" height="260" fill="url(#gl)"/>
+        </g>
+        <path d="M58 40 C54 120 60 190 98 222 C118 240 134 246 150 248 C166 246 182 240 202 222 C240 190 246 120 242 40" fill="none" stroke="#1a1612" stroke-width="2.4"/>
+        <path d="M150 248 L150 372" stroke="#1a1612" stroke-width="2.4"/>
+        <ellipse cx="150" cy="380" rx="64" ry="9" fill="none" stroke="#1a1612" stroke-width="2.4"/>
+        <!-- garnishes -->
+        <g class="gx" id="g-lime"><circle cx="214" cy="56" r="26" fill="#b9d36a" stroke="#1a1612" stroke-width="2"/><circle cx="214" cy="56" r="19" fill="#e6f0b5"/><path d="M214 37v38M195 56h38M201 43l26 26M227 43l-26 26" stroke="#b9d36a" stroke-width="2"/></g>
+        <g class="gx" id="g-mint"><path d="M92 58c-10-22 6-40 26-36-4 18-10 30-26 36z" fill="#6fa86a" stroke="#1a1612" stroke-width="2"/><path d="M104 62c4-24 26-30 40-18-12 12-24 18-40 18z" fill="#88bd78" stroke="#1a1612" stroke-width="2"/></g>
+        <g class="gx" id="g-ginger"><path d="M196 46c10-14 30-10 34 4 4 12-8 22-20 18-6 10-22 8-24-4-2-8 4-16 10-18z" fill="#e8c88a" stroke="#1a1612" stroke-width="2"/></g>
+        <g class="gx" id="g-basil"><path d="M200 60c-6-24 14-40 36-30-6 20-16 30-36 30z" fill="#4f8f4a" stroke="#1a1612" stroke-width="2"/><path d="M206 56c10-8 18-14 26-22" stroke="#1a1612" stroke-width="1.5"/></g>
+        <g class="gx" id="g-peach"><circle cx="212" cy="52" r="22" fill="#f6b48a" stroke="#1a1612" stroke-width="2"/><path d="M212 30c4 10 4 34 0 44" stroke="#1a1612" stroke-width="1.5" fill="none"/></g>
+      </svg>
+    </div>
+    <div>
+      <div class="picks" role="group" aria-label="Choose a serve"></div>
+      <div class="card" aria-live="polite">
+        <h3 id="rn"></h3>
+        <ul id="ri"></ul>
+        <p class="m" id="rm"></p>
+        <a class="more" href="https://sollasadrinks.com/pages/recipes" target="_blank" rel="noopener">More recipes ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- founders -->
+<style>
+.story{background:var(--paper)}
+.story .pic{width:100%;height:auto;aspect-ratio:1304/690;object-fit:cover;max-height:86vh}
+.story .txt{padding:clamp(56px,7vw,100px) var(--pad);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,80px);max-width:1340px;margin:0 auto;align-items:start}
+.story .txt>div:first-child h2{margin-top:14px}
+.story h2{font-size:clamp(32px,4.2vw,60px);margin:14px 0 22px}
+.story blockquote{font-size:clamp(19px,1.8vw,24px);line-height:1.45;border-left:4px solid var(--teal);padding-left:22px}
+.story .sig{margin-top:20px;font:800 15px/1.3 Mont,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.story .sig small{display:block;font:400 14px/1.4 Fig,sans-serif;text-transform:none;letter-spacing:0;color:#6d6455}
+.root{margin-top:34px;padding-top:24px;border-top:1px solid #ddd3bd;display:flex;gap:18px;align-items:center;font-size:15px;color:#4a4236}
+.root img{width:58px;flex:none}
+.root b{color:var(--ink)}
+@media (max-width:860px){.story .txt{grid-template-columns:1fr}}
+</style>
+<section class="story" id="story">
+  <img class="pic" src="/sollasa/a/founders.jpg" alt="Vishal and Sajag, founders of Sollasa, at a bar with two Sollasa cocktails" loading="lazy" width="1304" height="690">
+  <div class="txt">
+    <div>
+      <span class="cap rv">A flavour filled adventure</span>
+      <h2 class="h rv">Delicious food deserves a delicious drink.</h2>
+    </div>
+    <div>
+      <blockquote class="rv">We believe a well crafted drink cannot only taste delicious on its own, but also bring out the best in the food it accompanies; taking that cherished experience of a meal to new heights. We hope you enjoy that adventure with Sollasa.</blockquote>
+      <p class="sig rv">Vishal and Sajag<small>Co-founders, and brothers-in-law</small></p>
+      <div class="root rv"><img src="/sollasa/a/bowl-ink.png" alt=""><p>The name comes from <b>Manasollasa</b>, a 12th century Sanskrit text considered the first Indian recipe book. This joy is our mission.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- what people say -->
+<style>
+.say{background:var(--cream);padding:clamp(80px,10vw,130px) var(--pad)}
+.say .hd{max-width:1240px;margin:0 auto clamp(36px,5vw,60px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.say h2{font-size:clamp(32px,4.4vw,62px)}
+.say .hd p{max-width:34ch;color:#4a4236}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:1240px;margin:0 auto}
+.q{background:var(--cu);padding:40px 28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:310px}
+.q blockquote{font-size:clamp(19px,1.6vw,22px);line-height:1.4}
+.q blockquote::before{content:"\201C";display:block;font:800 60px/.6 Mont,sans-serif;margin-bottom:12px}
+.q .who{font:700 13px/1.4 Mont,sans-serif;letter-spacing:.04em}
+.q .who img{height:36px;width:auto;margin-top:10px}
+.revs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);max-width:1240px;margin:clamp(14px,2vw,26px) auto 0}
+.rev{background:var(--paper);padding:26px 24px}
+.stars{color:var(--teal);letter-spacing:.18em;font-size:14px}
+.rev p{font-size:15.5px;margin:10px 0 14px}
+.rev small{font:700 12px/1.3 Mont,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6d6455}
+@media (max-width:860px){
+  .quotes,.revs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}
+  .quotes::-webkit-scrollbar,.revs::-webkit-scrollbar{display:none}
+  .q,.rev{scroll-snap-align:start}
+  .q{min-height:280px}
+}
+</style>
+<section class="say" id="say">
+  <div class="hd"><h2 class="h rv">It goes deliciously with food.</h2><p class="rv">So say the critics, and the people who ordered a second bottle.</p></div>
+  <div class="quotes">
+    <figure class="q rv"><blockquote>It goes beautifully with Indian cooking. You could have this instead of a G&amp;T at the beginning of a meal.</blockquote><figcaption class="who">Reviewed with Andy Clarke on Love Your Weekend with Alan Titchmarsh<img src="/sollasa/a/itv-ink.png" alt="ITV"></figcaption></figure>
+    <figure class="q rv"><blockquote>This is a fine new aperitif and it goes down a treat with spicy food.</blockquote><figcaption class="who">Susy Atkins<img src="/sollasa/a/tel.png" alt="The Sunday Telegraph"></figcaption></figure>
+    <figure class="q rv"><blockquote>A new drink aimed specifically to match with spicy dishes. Yes it works, especially topped up with tonic.</blockquote><figcaption class="who"><img src="/sollasa/a/delicious.png" alt="delicious. magazine"></figcaption></figure>
+  </div>
+  <div class="revs">
+    <article class="rev rv"><div class="stars">★★★★★</div><p>Something new and very, very different. Excellent with Indian food and made the perfect birthday gift.</p><small>Cat K · Trustpilot</small></article>
+    <article class="rev rv"><div class="stars">★★★★★</div><p>I liked the first bottle of Sollasa so much, I ordered another. It’s a lovely drink, refreshing and different from anything else that I drink.</p><small>Susan · Trustpilot</small></article>
+    <article class="rev rv"><div class="stars">★★★★★</div><p>Absolutely superb taste. Goes very well with Indian spicy dishes. Love it</p><small>Partha Bhattacharyya · Trustpilot</small></article>
+    <article class="rev rv"><div class="stars">★★★★★</div><p>…finally giving me a guilt-free feeling the morning after the curry night before.</p><small>Sarah Fretwell · Sollasa journal</small></article>
+  </div>
+</section>
+
+<!-- buy -->
+<style>
+.buy{background:#efede8;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;min-height:min(80vh,720px);position:relative;overflow:hidden}
+.buy .pic{height:100%;background:url(/sollasa/a/bottle.jpg) center/cover no-repeat;min-height:420px}
+.buy .txt{padding:clamp(50px,7vw,100px) var(--pad)}
+.buy h2{font-size:clamp(36px,5vw,76px);margin:14px 0 18px}
+.buy .price{display:flex;align-items:baseline;gap:14px;margin:4px 0 28px;font:800 34px/1 Mont,sans-serif}
+.buy .price small{font:400 15px/1 Fig,sans-serif;color:#5b5346}
+.buy .trade{margin-top:26px;font-size:15px;color:#4a4236}
+.buy .ing{position:absolute;width:80px;height:80px}
+@media (max-width:860px){.buy{grid-template-columns:1fr}.buy .pic{min-height:56vw}.buy .ing{display:none}}
+</style>
+<section class="buy" id="buy">
+  <div class="pic" role="img" aria-label="A bottle of Sollasa"></div>
+  <div class="txt">
+    <span class="cap rv">Try Sollasa now</span>
+    <h2 class="h rv">Elevate the experience.</h2>
+    <div class="price rv">£29 <small>70cl · 20% ABV</small></div>
+    <a class="btn btn-teal rv" href="https://sollasadrinks.com/products/sollasa" target="_blank" rel="noopener">Shop now ↗</a>
+    <p class="trade rv">Get in touch: <a href="mailto:sales@babco.co.uk">sales@babco.co.uk</a></p>
+  </div>
+  <svg class="ing" style="right:5%;top:9%;rotate:14deg"><use href="#i-lime"/></svg>
+</section>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--cream);padding:clamp(70px,9vw,110px) var(--pad) 34px;position:relative;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;align-items:start}
+.fgrid img.lg{width:200px}
+.fgrid h5{font:700 12px/1 Mont,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.55;margin-bottom:16px}
+.fgrid a{display:block;text-decoration:none;padding:5px 0;opacity:.9}
+.fgrid a:hover{opacity:1;color:#f7a565}
+.stamp{position:absolute;right:-60px;bottom:-60px;width:300px;opacity:.5;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.legal{margin-top:70px;padding-top:24px;border-top:1px solid rgba(237,233,216,.18);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;opacity:.6;position:relative}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}.stamp{width:200px;right:-50px;bottom:auto;top:-40px}}
+</style>
+<footer>
+  <img class="stamp" src="/sollasa/a/stamp-cu.png" alt="">
+  <div class="fgrid">
+    <div><img class="lg" src="/sollasa/a/logo-cream.png" alt="Sollasa"><p style="margin-top:20px;max-width:30ch;opacity:.75">Part of Babco International and their portfolio of premium spirits brands.</p></div>
+    <div><h5>Explore</h5><a href="#blend">The blend</a><a href="#serve">Serves</a><a href="#story">Our story</a><a href="https://sollasadrinks.com/blogs/discover" target="_blank" rel="noopener">Discover ↗</a></div>
+    <div><h5>Follow</h5><a href="https://www.instagram.com/sollasadrinks/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/sollasadrinks" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/sollasa/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/channel/UCIXpG_zwm6xASqA_BnYgAAw/featured" target="_blank" rel="noopener">YouTube</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Sollasa. Please enjoy responsibly. <a href="https://www.drinkaware.co.uk/" target="_blank" rel="noopener">drinkaware.co.uk</a></span><span>Not for sale to anyone under 18.</span></div>
+</footer>
+
+
+<style>
+#buybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#111;color:#f3efe2;padding:12px 12px 12px 22px;border-radius:6px;box-shadow:0 14px 40px -12px rgba(0,0,0,.55);font:500 15px/1.3 Fig,sans-serif}
+#buybar .t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#buybar b{font:800 22px/1 Mont,sans-serif;letter-spacing:-.01em;color:#ff6a3d}
+#buybar .by{opacity:.6;font-size:13px}
+#buybar .by a{text-decoration:none;border-bottom:1px solid currentColor}
+#buybar .wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#0b2b17;text-decoration:none;font:700 13px/1 Mont,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 18px;border-radius:4px;white-space:nowrap;transition:transform .2s}
+#buybar .wa:active{transform:scale(.97)}
+#buybar .wa svg{width:18px;height:18px}
+body{padding-bottom:88px}
+@media (max-width:600px){#buybar{left:8px;right:8px;bottom:8px;padding:10px 10px 10px 14px;font-size:13px}#buybar b{font-size:19px}#buybar .by{display:block;flex-basis:100%;font-size:11px}#buybar .t{gap:4px 8px}#buybar .wa{padding:12px 13px;font-size:12px}body{padding-bottom:96px}}
+</style>
+<div id="buybar" role="region" aria-label="Buy this website">
+  <div class="t"><span>Buy this site</span><b>£499/-</b><span class="by">Preview by <a href="https://meebostudio.com" target="_blank" rel="noopener">meebostudio.com</a></span></div>
+  <a class="wa" href="https://wa.me/919303011969?text=Hi%20Mitanshu%2C%20we%27ve%20seen%20the%20Sollasa%20website%20preview%20and%20we%27d%20love%20to%20make%20it%20ours.%20Can%20we%20talk%20about%20the%20details%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Let's talk</a>
+</div>
+<script>
+(function(){
+  var g=document.getElementById('gate'),ok=false;
+  try{ok=sessionStorage.getItem('sol-age')==='1'}catch(e){}
+  if(ok){g.classList.add('off')}else{document.documentElement.style.overflow='hidden'}
+  document.getElementById('yes').onclick=function(){g.classList.add('off');document.documentElement.style.overflow='';try{sessionStorage.setItem('sol-age','1')}catch(e){}};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.vs').forEach(function(el){io.observe(el)});
+  /* the serve: glass fills to the recipe */
+  var R=[
+    {n:'Sollasa & Tonic',l:[['Sollasa',50],['Light Indian tonic',150]],x:[['Lime wedge'],['Ice']],gx:'lime',c:'#f3e4cf'},
+    {n:'Sollasa & Ginger',l:[['Sollasa',50],['Ginger ale',150]],x:[['Fresh ginger'],['Ice']],gx:'ginger',c:'#ecc98c'},
+    {n:'Peach Spritz',l:[['Sollasa',50],['London Essence White Peach Jasmine soda',150]],x:[['Ice']],gx:'peach',c:'#f6d6bd'},
+    {n:'Everleaf Spritz',l:[['Sollasa',25],['Everleaf Forest',25],['Soda water',150]],x:[['Fresh mint'],['Ice']],gx:'mint',c:'#eef0dc'},
+    {n:'Sollasa Sour',l:[['Sollasa',50],['Lemon juice',25],['Sugar syrup',15]],x:[['Half an egg white'],['Ice']],gx:'',c:'#f1d79a',foam:1,m:'Add bitters and shake.'},
+    {n:'Basil Gimlet',l:[['Sollasa',50],['Lime juice',20],['Sugar syrup',15]],x:[['Basil leaves','5'],['Ice']],gx:'basil',c:'#dfe2a6',m:'Add bitters and shake.'}
+  ];
+  var TOP=40,BOT=248,H=BOT-TOP,CAP=240; /* 240ml to the rim */
+  var px=function(ml){return ml/CAP*H};
+  var ticks=document.getElementById('ticks'),t='';
+  [50,100,150,200].forEach(function(v){var y=BOT-px(v);t+='<line x1="250" x2="262" y1="'+y+'" y2="'+y+'" stroke="#b5a988"/><text x="266" y="'+(y+3.5)+'">'+v+'</text>'});
+  ticks.innerHTML=t+'<text x="266" y="'+(BOT+3.5)+'">ml</text>';
+  var L=[0,1,2].map(function(i){return document.getElementById('lq'+i)}),foam=document.getElementById('foam');
+  var cols=['#d9772f','#e9a35f'];
+  function setRect(el,from,to){ /* each layer runs from its top level down past the bowl; later layers sit in front */
+    el.setAttribute('y',TOP);el.setAttribute('height',H+20);
+    el.style.transform='translateY('+(H-px(to))+'px)';
+  }
+  var picks=document.querySelector('.picks'),btns=[];
+  R.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.textContent=r.n;b.onclick=function(){pick(i)};picks.appendChild(b);btns.push(b)});
+  function pick(i){
+    var r=R[i],acc=0;
+    btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+    /* layers stack bottom-up: spirit first */
+    L.forEach(function(el,k){
+      var layer=r.l[k];
+      if(!layer){setRect(el,acc,acc);return}
+      var from=acc,to=acc+layer[1];acc=to;
+      el.style.fill=k===0?cols[0]:(k===r.l.length-1?r.c:cols[1]);el.style.opacity=1;
+      setRect(el,from,to);
+    });
+    setRect(foam,acc,r.foam?acc+22:acc);
+    document.getElementById('ice').style.opacity=.55;
+    ['lime','mint','ginger','basil','peach'].forEach(function(k){var el=document.getElementById('g-'+k);var on=r.gx===k;el.style.opacity=on?1:0;el.style.transform=on?'none':'translateY(-14px) scale(.8)'});
+    document.getElementById('rn').textContent=r.n;
+    document.getElementById('ri').innerHTML=r.l.map(function(x){return '<li><span>'+x[0]+'</span><b>'+x[1]+'ml</b></li>'}).join('')+r.x.map(function(x){return '<li><span>'+x[0]+'</span><b>'+(x[1]||'')+'</b></li>'}).join('');
+    document.getElementById('rm').textContent=r.m||'';
+  }
+  /* start empty, fill when the glass comes into view */
+  L.concat([foam]).forEach(function(el){setRect(el,0,0)});
+  ['lime','mint','ginger','basil','peach'].forEach(function(k){document.getElementById('g-'+k).style.opacity=0});
+  btns[0].setAttribute('aria-pressed','true');
+  document.getElementById('rn').textContent=R[0].n;
+  var gio=new IntersectionObserver(function(es){if(es[0].isIntersecting){setTimeout(function(){pick(0)},250);gio.disconnect()}},{threshold:.45});
+  gio.observe(document.querySelector('.glasswrap'));
+
+})();
+</script>
+</body>
+</html>

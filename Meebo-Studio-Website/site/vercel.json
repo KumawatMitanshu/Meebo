@@ -1,10 +1,62 @@
 {
   "rewrites": [
-    {"source": "/leads", "destination": "/leads/index.html"},
-    {"source": "/leads/", "destination": "/leads/index.html"}
+    {
+      "source": "/leads",
+      "destination": "/leads/index.html"
+    },
+    {
+      "source": "/leads/",
+      "destination": "/leads/index.html"
+    },
+    {
+      "source": "/sollasa",
+      "destination": "/sollasa/index.html"
+    },
+    {
+      "source": "/sollasa/",
+      "destination": "/sollasa/index.html"
+    }
   ],
   "headers": [
-    {"source": "/leads", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}, {"key": "Cache-Control", "value": "no-store"}]},
-    {"source": "/leads/:path*", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}]}
+    {
+      "source": "/leads",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/leads/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/sollasa",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/sollasa/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
   ]
 }
