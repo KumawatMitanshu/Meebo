@@ -1,1 +1,30 @@
-{"rewrites":[{"source":"/leads","destination":"/api/leads"},{"source":"/leads/","destination":"/api/leads"}]}
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/leads.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "!(vercel.json)",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "!(api)/**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/leads/?$",
+      "dest": "/api/leads.js"
+    },
+    {
+      "src": "/api/leads/?$",
+      "dest": "/api/leads.js"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}
