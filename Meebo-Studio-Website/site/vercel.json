@@ -1,1 +1,10 @@
-{"rewrites":[{"source":"/leads","destination":"/api/leads"},{"source":"/leads/","destination":"/api/leads"}]}
+{
+  "rewrites": [
+    {"source": "/leads", "destination": "/leads/index.html"},
+    {"source": "/leads/", "destination": "/leads/index.html"}
+  ],
+  "headers": [
+    {"source": "/leads", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}, {"key": "Cache-Control", "value": "no-store"}]},
+    {"source": "/leads/:path*", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}]}
+  ]
+}
