@@ -216,3 +216,14 @@ end $$;
 drop trigger if exists meebo_refresh_schedules on public.settings;
 create trigger meebo_refresh_schedules after update on public.settings for each row execute function public.meebo_refresh_schedules();
 commit;
+
+-- Structured service recommendations (additive; no access-policy changes).
+begin;
+alter table public.leads add column if not exists service_priorities jsonb not null default '[]'::jsonb;
+do $$ begin
+ if not exists(select 1 from pg_constraint where conname='meebo_service_priorities_array' and conrelid='public.leads'::regclass) then
+  alter table public.leads add constraint meebo_service_priorities_array check (case when jsonb_typeof(service_priorities)='array' then jsonb_array_length(service_priorities)<=20 else false end);
+ end if;
+end $$;
+comment on column public.leads.service_priorities is 'Ordered list of service opportunities; each item has service, priority (High/Medium/Low), reason. Recommendations, not confirmed purchasing intent.';
+commit;
