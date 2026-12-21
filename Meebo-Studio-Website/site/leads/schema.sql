@@ -227,3 +227,9 @@ do $$ begin
 end $$;
 comment on column public.leads.service_priorities is 'Ordered list of service opportunities; each item has service, priority (High/Medium/Low), reason. Recommendations, not confirmed purchasing intent.';
 commit;
+
+-- Public founder contacts (additive; existing access policies unchanged).
+begin;
+alter table public.leads add column if not exists founder_whatsapp text, add column if not exists founder_instagram_url text, add column if not exists founder_email text, add column if not exists founder_linkedin_url text, add column if not exists founder_contact_notes text;
+comment on column public.leads.founder_contact_notes is 'Public professional contact evidence, channel attribution, and other founder profiles; no inferred private contacts.';
+commit;
