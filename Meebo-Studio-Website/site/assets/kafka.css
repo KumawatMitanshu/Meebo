@@ -1,0 +1,19 @@
+/* Kafka: the studio cat. Scoped to the homepage's brand identity introduction. */
+#branding .brand-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(24px,4vw,56px);row-gap:var(--s5);align-items:center}
+#branding .brand-intro>.svc-short{grid-column:1;grid-row:1;align-self:end}
+#branding .brand-intro>.fan-head{grid-column:1;grid-row:2;align-self:start;display:block}
+#branding .brand-intro>.fan-head h3{max-width:none}
+#branding .brand-intro>.fan-head p{margin-top:10px;max-width:62ch;text-align:left}
+#branding .kafka-mascot{grid-column:2;grid-row:1/span 2;justify-self:center;align-self:center;position:relative;display:grid;place-items:center;width:min(100%,380px);aspect-ratio:1;pointer-events:none;user-select:none;isolation:isolate}
+#branding .kafka-character{position:relative;width:100%;height:100%;transform-origin:50% 91%;pointer-events:none}
+#branding .kafka-frame{position:absolute;inset:0;background:url("kafka-moods.webp") no-repeat 0% 0%/400% 300%;pointer-events:none}
+#branding .lens{margin-top:var(--s4)}
+#branding .ln-brands{margin-top:0}
+@media(max-width:900px){#branding .kafka-mascot{width:min(100%,330px)}}
+@media(max-width:640px){
+  #branding .brand-intro{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:var(--s4)}
+  #branding .brand-intro>.svc-short{grid-column:1;grid-row:1}
+  #branding .kafka-mascot{grid-column:1;grid-row:2;width:min(100%,240px)}
+  #branding .brand-intro>.fan-head{grid-column:1;grid-row:3}
+}
+@media(prefers-reduced-motion:reduce){#branding .kafka-character{transform:none!important}#branding .kafka-frame{opacity:1!important}}
