@@ -100,6 +100,7 @@ if(fl){var rows=$$('.wk'),idb=$('.wk-id');fl.addEventListener('click',function(e
 
 /* videos play only while on screen */
 var vids=$$('video[data-lazy]');
+$$('.protected-reel').forEach(function(el){el.addEventListener('contextmenu',function(e){e.preventDefault()});el.addEventListener('dragstart',function(e){e.preventDefault()})});
 if(vids.length&&'IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!reduce){if(v.preload==='none'){v.preload='auto';v.load()}var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.3});vids.forEach(function(v){vo.observe(v);if(reduce)v.controls=true})}
 
 /* copy email */

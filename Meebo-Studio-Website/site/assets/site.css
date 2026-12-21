@@ -852,3 +852,19 @@ fieldset.fld{border:0;margin:0;padding:0}
 .about-g .portrait{max-width:none}
 @media (max-width:960px){.about-g{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:var(--s5)}}
 @media (max-width:640px){.about-g{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.about-g .portrait{max-width:200px;margin-inline:auto!important;text-align:center}}
+
+/* Four films share one row; on phones the existing swipe layout stays intact. */
+@media (min-width: 901px){
+  .reels-four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px}
+  .reels-four .reel:nth-child(4){margin-top:clamp(30px,5vw,80px)}
+}
+.protected-reel{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.protected-reel video{pointer-events:none}
+.reel-work-media{display:grid;place-items:center}
+.reel-work-media .vid{width:min(100%,270px)}
+.verte-project{margin-top:clamp(28px,5vw,60px)}
+/* Reduced-motion visitors can use native playback controls. */
+@media (prefers-reduced-motion:reduce){.protected-reel video{pointer-events:auto}}
+
+@media (min-width:641px) and (max-width:900px){.reels-four{grid-template-columns:repeat(2,minmax(0,1fr))}.reels-four .reel:nth-child(n){margin-top:0}}
+.verte-project .protected-reel video{pointer-events:auto}
