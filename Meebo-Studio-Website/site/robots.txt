@@ -3,4 +3,4 @@ Allow: /
 Disallow: /leads
 Disallow: /leads/
 
-Sitemap: https://meebostudio.com/sitemap.xml
+Sitemap: https://www.meebostudio.com/sitemap.xml
