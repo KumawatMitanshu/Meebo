@@ -30,8 +30,8 @@ function tick(now){
 }
 function stop(){if(raf!==null)cancelAnimationFrame(raf);raf=null;lastTime=null}
 function start(){if(!reduce.matches&&visible&&!document.hidden&&raf===null){lastTime=null;raf=requestAnimationFrame(tick)}}
-if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()},{threshold:0.12}).observe(hit)}
-else{visible=true;start()}
+if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){hit.classList.add('k-loaded');start()}else stop()},{threshold:0.12}).observe(hit)}
+else{visible=true;hit.classList.add('k-loaded');start()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
 function onReduce(){if(reduce.matches){stop();elapsed=0;render()}else start()}
 if(reduce.addEventListener)reduce.addEventListener('change',onReduce);else if(reduce.addListener)reduce.addListener(onReduce);

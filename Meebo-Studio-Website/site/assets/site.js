@@ -101,7 +101,16 @@ if(fl){var rows=$$('.wk'),idb=$('.wk-id');fl.addEventListener('click',function(e
 /* videos play only while on screen */
 var vids=$$('video[data-lazy]');
 $$('.protected-reel').forEach(function(el){el.addEventListener('contextmenu',function(e){e.preventDefault()});el.addEventListener('dragstart',function(e){e.preventDefault()})});
-if(vids.length&&'IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!reduce){if(v.preload==='none'){v.preload='auto';v.load()}var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.3});vids.forEach(function(v){vo.observe(v);if(reduce)v.controls=true})}
+if(vids.length&&'IntersectionObserver' in window){
+ var visibleVideos=new Set(),videoReady=false;
+ function syncVideo(v){if(!videoReady||!visibleVideos.has(v)||document.hidden||reduce){v.pause();return}if(v.preload==='none'){v.preload='auto';v.load()}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+ var vo=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting)visibleVideos.add(v);else visibleVideos.delete(v);syncVideo(v)})},{threshold:.3});
+ vids.forEach(function(v){vo.observe(v);if(reduce)v.controls=true});
+ function enableVideo(){if(videoReady)return;videoReady=true;visibleVideos.forEach(syncVideo)}
+ function afterInitialLoad(){if(root.classList.contains('mb-intro')&&!root.classList.contains('intro-done')){var observer=new MutationObserver(function(){if(root.classList.contains('intro-done')){observer.disconnect();setTimeout(enableVideo,750)}});observer.observe(root,{attributes:true,attributeFilter:['class']});setTimeout(function(){observer.disconnect();enableVideo()},4500)}else setTimeout(enableVideo,750)}
+ if(document.readyState==='complete')afterInitialLoad();else addEventListener('load',afterInitialLoad,{once:true});
+ document.addEventListener('visibilitychange',function(){vids.forEach(syncVideo)})
+}
 
 /* copy email */
 $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t},1800)}).catch(function(){})})});
