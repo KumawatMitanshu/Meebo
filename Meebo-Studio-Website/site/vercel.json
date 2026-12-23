@@ -57,6 +57,27 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/relax-bruh/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/relax-bruh",
+      "destination": "https://relax-bruh-launch-desk.floralgate6.chatgpt.site",
+      "permanent": false
+    },
+    {
+      "source": "/relax-bruh/",
+      "destination": "https://relax-bruh-launch-desk.floralgate6.chatgpt.site",
+      "permanent": false
     }
   ]
 }
