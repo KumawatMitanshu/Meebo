@@ -436,3 +436,16 @@ a.draft-body:hover{outline:1px solid var(--line2)}
 .sort-control{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);white-space:nowrap}
 .sort-control select{font-size:13px;min-height:38px;max-width:230px;color:var(--ink);background-color:var(--surf)}
 @media(max-width:760px){.table-bar>.actions{width:100%;gap:8px}.sort-control{flex:1 1 100%;margin-bottom:3px}.sort-control select{flex:1;max-width:none;min-height:44px}}
+
+/* Brand recognition: first-party favicon or quiet initials */
+.brand-mark{display:inline-grid;place-items:center;position:relative;width:34px;height:34px;flex:0 0 34px;overflow:hidden;border-radius:9px;background:var(--bg2);border:1px solid var(--line);color:var(--mute);font-size:12px;font-weight:650;letter-spacing:-.02em;line-height:1;vertical-align:middle}
+.brand-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;background:#fff;opacity:0;pointer-events:none}
+.brand-mark img.ready{opacity:1}
+.name .brand-name{min-width:0;overflow-wrap:anywhere}
+.name:has(.brand-mark),td button.name:has(.brand-mark),.queue-row .name:has(.brand-mark),.kanban-card .name:has(.brand-mark){display:inline-flex;align-items:center;gap:9px;text-align:left;vertical-align:middle}
+td:has(>.name .brand-mark) .sub{padding-left:43px}
+.lead-title-block{display:flex;align-items:center;gap:13px;min-width:0}
+.lead-title-block>div{min-width:0}
+.lead-title-block .brand-mark{width:52px;height:52px;flex-basis:52px;border-radius:12px;font-size:19px}
+.lead-title-block .brand-mark img{padding:5px}
+@media(max-width:760px){.mobile-card .name:has(.brand-mark){display:flex;gap:10px}.mobile-card .brand-mark{width:40px;height:40px;flex-basis:40px}.lead-title-block .brand-mark{width:46px;height:46px;flex-basis:46px}}
