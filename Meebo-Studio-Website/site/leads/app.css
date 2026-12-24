@@ -431,3 +431,8 @@ a.draft-body:hover{outline:1px solid var(--line2)}
  .launch-link,.draft-actions button{min-height:44px}
  .drawer .task-row{flex-wrap:wrap}
 }
+
+/* Table sorting */
+.sort-control{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);white-space:nowrap}
+.sort-control select{font-size:13px;min-height:38px;max-width:230px;color:var(--ink);background-color:var(--surf)}
+@media(max-width:760px){.table-bar>.actions{width:100%;gap:8px}.sort-control{flex:1 1 100%;margin-bottom:3px}.sort-control select{flex:1;max-width:none;min-height:44px}}
