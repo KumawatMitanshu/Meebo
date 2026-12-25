@@ -1,0 +1,38 @@
+/* Status button, status menu, check button. Loads after desk.css. */
+.mark-btn,.check-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;white-space:nowrap;font-size:14.5px;font-weight:580}
+.mark-btn svg{margin-left:2px;color:var(--mute)}
+.mark-btn i,#mark-menu i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+.m-connected.m-connected i,#mark-menu .m-connected i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.mark-btn:is(.m-replied,.m-call,.m-preview,.m-proposal) i,#mark-menu :is(.m-replied,.m-call,.m-preview,.m-proposal) i{background:var(--iris);border-color:var(--iris)}
+.m-won.m-won i,#mark-menu .m-won i{background:currentColor}
+.m-paused.m-paused i,#mark-menu .m-paused i{border-style:dashed}
+.mark-btn:is(.m-closed,.m-dnc) i,#mark-menu :is(.m-closed,.m-dnc) i{border-radius:2px;height:0;border-width:0 0 2.5px}
+.mark-btn.m-dnc i,#mark-menu .m-dnc i{border-color:var(--orange)}
+.mark-btn.m-closed,.mark-btn.m-dnc,.mark-btn.m-paused{color:var(--mute)}
+.lr-status .mark-btn{margin-left:-2px}
+.lr-status .queue-meta{padding-left:4px;margin-top:5px}
+.lead-row:has(.mark-btn.m-closed) .brand-name::after,.lead-row:has(.mark-btn.m-dnc) .brand-name::after,.six [data-stage=paused] .brand-name::after{display:none!important}
+.mark-bar{display:flex;gap:8px;margin-left:auto;flex-shrink:0}
+.check-btn i{width:16px;height:16px;border:2px solid currentColor;border-radius:4px;position:relative}
+.check-btn.on i{background:var(--ink);border-color:var(--ink)}
+.check-btn.on i::after{content:"";position:absolute;left:3.5px;top:.5px;width:3px;height:7px;border:solid var(--on-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#mark-menu{position:fixed;z-index:58;width:268px;overflow-y:auto;overscroll-behavior:contain;padding:6px;background:var(--surf);color:var(--ink);border:1px solid var(--line2);border-radius:var(--r)}
+#mark-menu p{padding:7px 10px 5px;font-size:13px;color:var(--mute)}
+#mark-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:var(--r2);background:none;color:var(--ink);text-align:left;font-size:15px}
+#mark-menu button:hover:not(:disabled),#mark-menu button.on{background:var(--bg2)}
+#mark-menu button:disabled{opacity:.45}
+#mark-menu small{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
+#mark-menu b{margin-left:auto;font-size:12.5px;color:var(--mute)}
+#toast button{margin-left:14px;min-height:36px;padding:4px 14px;background:transparent;border-color:currentColor;color:inherit}
+@media(pointer:coarse){.mark-btn,.check-btn,#toast button{min-height:44px}}
+@media(max-width:760px){
+ .drawer-head{flex-wrap:wrap}
+ .lead-title-block{flex:1 1 0}
+ .mark-bar{order:3;width:100%;margin:0}
+ .mark-bar button{flex:1;justify-content:center}
+ .tabbar.five{grid-template-columns:repeat(5,1fr)}
+ .tabbar.five button{font-size:13px;padding:4px 1px}
+ .tabbar.five span{margin-left:3px}
+}
+html.lenis,html.lenis body{height:auto}
+.lead-row,.launch-link,button{-webkit-tap-highlight-color:transparent}
