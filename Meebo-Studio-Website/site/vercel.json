@@ -1,5 +1,5 @@
 {
-  "rewrites": [
+  "rewrites": [ { "source": "/ayush", "destination": "/ayush/ayush/index.html" }, { "source": "/ayush/:path*", "destination": "/ayush/ayush/:path*" },
     {
       "source": "/leads",
       "destination": "/leads/index.html"
